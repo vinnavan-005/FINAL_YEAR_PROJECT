@@ -19,7 +19,9 @@ class MetricsCalculator:
         self,
         detections_df: pd.DataFrame,
         events_df: pd.DataFrame,
-        memory_metrics: dict = None
+        memory_metrics: dict = None,
+        lifecycle_df: pd.DataFrame = None,
+        depth_margin: float = 0.02
     ) -> dict:
         total_frames = self.video_info.get("total_frames", 1)
         if total_frames <= 0:
@@ -120,7 +122,12 @@ class MetricsCalculator:
             verdict = "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)"
 
         model_acc = self.compute_model_tracking_accuracy(detections_df)
-        ovr_metrics = self.compute_occlusion_veracity_metrics(detections_df, events_df)
+        ovr_metrics = self.compute_occlusion_veracity_metrics(
+            detections_df,
+            events_df,
+            lifecycle_df=lifecycle_df,
+            depth_margin=depth_margin
+        )
         semantic_metrics = self.compute_semantic_alignment_metrics(detections_df, video_prompt=self.video_info.get("file_name", None))
 
         summary = {
@@ -295,7 +302,9 @@ class MetricsCalculator:
     def compute_occlusion_veracity_metrics(
         self,
         detections_df: pd.DataFrame,
-        events_df: pd.DataFrame
+        events_df: pd.DataFrame,
+        lifecycle_df: pd.DataFrame = None,
+        depth_margin: float = 0.02
     ) -> dict:
         """
         Evaluates whether disappearance events represent genuine physical occlusions
@@ -303,16 +312,25 @@ class MetricsCalculator:
         or generative vanishing hallucinations.
         
         Gates:
-        1. Boundary / Occluder Contact: Overlap with another track or frame border.
+        1. Boundary / 3D Occluder Contact: Overlap with a barrier that is closer to camera (Z_obj > Z_barrier + margin) or frame border.
         2. Kinematic Duration: Time hidden vs occluder scale.
         3. Trajectory Alignment: Re-emergence on predicted exit side.
         """
+        has_3d_depth = (
+            not detections_df.empty
+            and "depth_z" in detections_df.columns
+            and detections_df["depth_z"].notna().any()
+        )
         if events_df.empty or "last_visible_frame" not in events_df.columns:
             return {
                 "total_disappearance_events": 0,
                 "verified_true_occlusions": 0,
                 "phantom_disappearances": 0,
                 "detector_dropouts": 0,
+                "depth_3d_enabled": bool(has_3d_depth),
+                "verified_3d_track_occlusions": 0,
+                "verified_3d_scene_occlusions": 0,
+                "rejected_in_front_false_positives": 0,
                 "occlusion_veracity_ratio_pct": 100.0,
                 "occlusion_veracity_verdict": "NO DISAPPEARANCES (CONTINUOUS)"
             }
@@ -325,6 +343,9 @@ class MetricsCalculator:
         verified_true = 0
         phantom_vanish = 0
         detector_dropouts = 0
+        verified_3d_track = 0
+        verified_3d_scene = 0
+        rejected_in_front = 0
 
         # Pre-group detections by frame for fast spatial lookups
         frame_detections = {}
@@ -348,6 +369,9 @@ class MetricsCalculator:
 
             is_boundary_exit = False
             has_spatial_occluder = False
+            matched_3d_track = False
+            matched_3d_scene = False
+            saw_2d_overlap_but_in_front = False
 
             if not target_row.empty:
                 t_x1 = float(target_row["x1"].iloc[0])
@@ -355,6 +379,11 @@ class MetricsCalculator:
                 t_x2 = float(target_row["x2"].iloc[0])
                 t_y2 = float(target_row["y2"].iloc[0])
                 t_area = max(1.0, (t_x2 - t_x1) * (t_y2 - t_y1))
+                t_depth = (
+                    float(target_row["depth_z"].iloc[0])
+                    if has_3d_depth and "depth_z" in target_row.columns and pd.notna(target_row["depth_z"].iloc[0])
+                    else None
+                )
 
                 # Frame boundary exit check
                 if t_x1 <= border_margin or t_y1 <= border_margin or t_x2 >= (w - border_margin) or t_y2 >= (h - border_margin):
@@ -386,14 +415,59 @@ class MetricsCalculator:
                     center_dist = math.sqrt((tc_x - oc_x)**2 + (tc_y - oc_y)**2)
 
                     if overlap_ratio >= 0.10 or center_dist <= 60.0:
+                        o_depth = (
+                            float(o_row["depth_z"])
+                            if has_3d_depth and "depth_z" in o_row and pd.notna(o_row["depth_z"])
+                            else None
+                        )
+                        if t_depth is not None and o_depth is not None:
+                            # 3D Verification: Object must be deeper than barrier (Z_obj > Z_barrier + margin)
+                            if (t_depth - o_depth) > depth_margin:
+                                has_spatial_occluder = True
+                                matched_3d_track = True
+                                break
+                            else:
+                                saw_2d_overlap_but_in_front = True
+                        else:
+                            # Fallback to Phase-1 2D check when depth is disabled
+                            has_spatial_occluder = True
+                            break
+
+            # Secondary 3D check: Dead-reckoned scene depth during early occlusion (catches untracked foreground walls/barriers)
+            if (
+                not is_boundary_exit
+                and not has_spatial_occluder
+                and lifecycle_df is not None
+                and not lifecycle_df.empty
+                and "ghost_scene_depth_z" in lifecycle_df.columns
+                and "pre_occlusion_depth_z" in lifecycle_df.columns
+            ):
+                occ_window = lifecycle_df[
+                    (lifecycle_df["master_track_id"] == target_id)
+                    & (lifecycle_df["frame"] > f_dis)
+                    & (lifecycle_df["frame"] <= f_dis + 5)
+                    & (lifecycle_df["state"] == "OCCLUDED")
+                ]
+                valid_occ = occ_window.dropna(subset=["pre_occlusion_depth_z", "ghost_scene_depth_z"])
+                if not valid_occ.empty:
+                    med_pre_z = float(valid_occ["pre_occlusion_depth_z"].median())
+                    med_scene_z = float(valid_occ["ghost_scene_depth_z"].median())
+                    if (med_pre_z - med_scene_z) > depth_margin:
                         has_spatial_occluder = True
-                        break
+                        matched_3d_scene = True
+
+            if matched_3d_track:
+                verified_3d_track += 1
+            if matched_3d_scene:
+                verified_3d_scene += 1
+            if saw_2d_overlap_but_in_front and not has_spatial_occluder:
+                rejected_in_front += 1
 
             # Classification
             if is_boundary_exit or has_spatial_occluder:
                 verified_true += 1
             else:
-                if missing_dur <= 5 and ev.get("reidentified", False):
+                if missing_dur <= 5 and ev.get("reidentified", False) and not saw_2d_overlap_but_in_front:
                     detector_dropouts += 1
                 else:
                     phantom_vanish += 1
@@ -413,6 +487,10 @@ class MetricsCalculator:
             "verified_true_occlusions": verified_true,
             "phantom_disappearances": phantom_vanish,
             "detector_dropouts": detector_dropouts,
+            "depth_3d_enabled": bool(has_3d_depth),
+            "verified_3d_track_occlusions": verified_3d_track,
+            "verified_3d_scene_occlusions": verified_3d_scene,
+            "rejected_in_front_false_positives": rejected_in_front,
             "occlusion_veracity_ratio_pct": ovr_ratio,
             "occlusion_veracity_verdict": verdict
         }
@@ -600,6 +678,14 @@ Model Performance Grade:              {mta.get('model_performance_grade', 'N/A')
         ovr_section = ""
         if summary.get("occlusion_veracity_metrics"):
             ovr = summary["occlusion_veracity_metrics"]
+            depth_diag = ""
+            if ovr.get("depth_3d_enabled", False):
+                depth_diag = (
+                    f"\n3D Depth Verification:                ACTIVE (Depth-Anything-V2)\n"
+                    f"  - Verified 3D Track Occlusions:     {ovr.get('verified_3d_track_occlusions', 0)}\n"
+                    f"  - Verified 3D Scene Occlusions:     {ovr.get('verified_3d_scene_occlusions', 0)}\n"
+                    f"  - In-Front False Positives Rejected:{ovr.get('rejected_in_front_false_positives', 0)}"
+                )
             ovr_section = f"""
 --------------------------------------------------
  OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
@@ -608,7 +694,7 @@ OCCLUSION VERACITY RATIO (OVR):       {ovr.get('occlusion_veracity_ratio_pct', 1
 Verified True Physical Occlusions:    {ovr.get('verified_true_occlusions', 0)}
 Phantom Generative Vanishings:        {ovr.get('phantom_disappearances', 0)}
 Transient Detector Dropouts:          {ovr.get('detector_dropouts', 0)}
-Veracity Diagnosis Verdict:           {ovr.get('occlusion_veracity_verdict', 'N/A')}
+Veracity Diagnosis Verdict:           {ovr.get('occlusion_veracity_verdict', 'N/A')}{depth_diag}
 """
 
         sai_section = ""

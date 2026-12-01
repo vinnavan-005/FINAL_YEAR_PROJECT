@@ -34,3 +34,11 @@ output:
   save_csv_detections: true
   save_plots: true
   save_summary_report: true
+
+depth:
+  enabled: true
+  model_name: depth-anything/Depth-Anything-V2-Small-hf
+  temporal_smoothing: true
+  ema_alpha: 0.65
+  margin: 0.02              # Z_obj > Z_barrier + margin required for valid 3D occlusion
+  interior_ratio: 0.60      # Trimmed inner core sampling to eliminate boundary bleeding

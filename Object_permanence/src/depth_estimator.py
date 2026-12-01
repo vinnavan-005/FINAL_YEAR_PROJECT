@@ -24,16 +24,20 @@ class DepthEstimator:
         device: str = None,
         temporal_smoothing: bool = True,
         ema_alpha: float = 0.65,
+        interior_ratio: float = 0.60,
         local_files_only: bool = True,
     ):
         if device is None:
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        elif str(device).isdigit():
+            self.device = f"cuda:{device}" if torch.cuda.is_available() else "cpu"
         else:
-            self.device = device
+            self.device = str(device)
 
         self.model_name = model_name
         self.temporal_smoothing = temporal_smoothing
         self.ema_alpha = ema_alpha
+        self.interior_ratio = interior_ratio
         self.prev_depth = None
 
         print(f"[INFO] Initializing Depth Estimator: {model_name} on {self.device}...")

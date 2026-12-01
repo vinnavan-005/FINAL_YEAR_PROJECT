@@ -63,11 +63,13 @@ class MemoryTrackSlot:
         self.total_occlusion_episodes = 0
         self.confidence_decay = float(confidence)
 
-        # Attribute tracking (shape, size, aspect ratio, color)
+        # Attribute tracking (shape, size, aspect ratio, color, 3D depth)
         self.baseline_attributes = dict(attributes or {})
         self.current_attributes = dict(attributes or {})
         self.pre_occlusion_attributes = None
         self.morph_count = 0
+        self.last_depth_z = attributes.get("depth_z") if attributes else None
+        self.pre_occlusion_depth_z = None
         
         # Appearance prototype & temporal hysteresis accumulator (ObjectLedger principle)
         self.appearance_prototype_lab = attributes.get("lab") if attributes else None
@@ -84,6 +86,8 @@ class MemoryTrackSlot:
             self.current_attributes = dict(attributes)
             if not self.baseline_attributes:
                 self.baseline_attributes = dict(attributes)
+            if attributes.get("depth_z") is not None:
+                self.last_depth_z = attributes.get("depth_z")
             
             # Smoothly update appearance prototype if observation is within normal illumination envelope
             new_lab = attributes.get("lab")
@@ -155,6 +159,7 @@ class MemoryTrackSlot:
             self.total_occlusion_episodes += 1
             self.state = ObjectVisibilityState.OCCLUDED
             self.pre_occlusion_attributes = dict(self.current_attributes)
+            self.pre_occlusion_depth_z = self.last_depth_z
 
         # Extrapolate centroid position using current velocity
         last_cx, last_cy = self.history_centroids[-1]
@@ -258,14 +263,31 @@ class PersistentMemoryBank:
         self.recovery_events = []
         self.attribute_audits = []
 
-    def update(self, frame_idx: int, detections: list[dict]) -> tuple[list[dict], list[dict]]:
+    def update(
+        self,
+        frame_idx: int,
+        detections: list[dict],
+        depth_map: np.ndarray = None,
+        depth_estimator=None
+    ) -> tuple[list[dict], list[dict]]:
         """
         Processes one video frame:
         1. Associates detections with existing memory slots or performs memory re-ID.
         2. Extrapolates missing slots using dead-reckoning.
         3. Measures attribute consistency (shape, scale, color) across occlusions.
-        4. Returns (enhanced_active_detections, ghost_predictions_for_occluded_objects).
+        4. Samples 3D depth Z(x,y) for visible objects and predicted occlusion regions.
+        5. Returns (enhanced_active_detections, ghost_predictions_for_occluded_objects).
         """
+        if depth_map is not None and depth_estimator is not None:
+            for det in detections:
+                if det.get("depth_z") is None:
+                    d_stats = depth_estimator.get_box_depth(
+                        depth_map,
+                        (det["x1"], det["y1"], det["x2"], det["y2"]),
+                        interior_ratio=getattr(depth_estimator, "interior_ratio", 0.6),
+                    )
+                    det["depth_z"] = round(d_stats["median_depth"], 4)
+
         active_master_ids_this_frame = set()
         enhanced_detections = []
         unmatched_detections = []
@@ -543,6 +565,7 @@ class PersistentMemoryBank:
         # 3. Predict dead-reckoning for slots NOT detected in this frame
         ghost_predictions = []
         for master_id, slot in self.slots.items():
+            ghost_scene_depth_z = None
             if master_id not in active_master_ids_this_frame:
                 pred_box, state = slot.predict_dead_reckoning(
                     frame_idx=frame_idx,
@@ -550,8 +573,16 @@ class PersistentMemoryBank:
                     frame_height=self.frame_height,
                     max_reappearance_gap=self.max_reappearance_gap
                 )
-                
+
                 if state == ObjectVisibilityState.OCCLUDED:
+                    if depth_map is not None and depth_estimator is not None:
+                        pred_stats = depth_estimator.get_box_depth(
+                            depth_map,
+                            pred_box,
+                            interior_ratio=getattr(depth_estimator, "interior_ratio", 0.6),
+                        )
+                        ghost_scene_depth_z = round(pred_stats["median_depth"], 4)
+
                     ghost_predictions.append({
                         "frame": frame_idx,
                         "track_id": master_id,
@@ -565,7 +596,9 @@ class PersistentMemoryBank:
                         "confidence_decay": slot.confidence_decay,
                         "frames_occluded": slot.frames_occluded,
                         "color": slot.current_attributes.get("color", "Unknown"),
-                        "aspect_ratio": slot.current_attributes.get("aspect_ratio", 1.0)
+                        "aspect_ratio": slot.current_attributes.get("aspect_ratio", 1.0),
+                        "pre_occlusion_depth_z": slot.pre_occlusion_depth_z,
+                        "ghost_scene_depth_z": ghost_scene_depth_z,
                     })
 
             # Record continuous lifecycle state
@@ -582,7 +615,10 @@ class PersistentMemoryBank:
                 "velocity_x": round(float(slot.velocity[0]), 2),
                 "velocity_y": round(float(slot.velocity[1]), 2),
                 "color": slot.current_attributes.get("color", "N/A"),
-                "area": slot.current_attributes.get("area", 0)
+                "area": slot.current_attributes.get("area", 0),
+                "depth_z": slot.last_depth_z,
+                "pre_occlusion_depth_z": slot.pre_occlusion_depth_z,
+                "ghost_scene_depth_z": ghost_scene_depth_z,
             })
 
         return enhanced_detections, ghost_predictions
@@ -592,7 +628,8 @@ class PersistentMemoryBank:
             return pd.DataFrame(columns=[
                 "frame", "master_track_id", "class_name", "state",
                 "frames_visible", "frames_occluded", "confidence_decay",
-                "centroid_x", "centroid_y", "velocity_x", "velocity_y", "color", "area"
+                "centroid_x", "centroid_y", "velocity_x", "velocity_y", "color", "area",
+                "depth_z", "pre_occlusion_depth_z", "ghost_scene_depth_z"
             ])
         return pd.DataFrame(self.lifecycle_log)
 

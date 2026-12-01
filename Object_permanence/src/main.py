@@ -15,6 +15,7 @@ from src.permanence_analyzer import ObjectPermanenceAnalyzer
 from src.metrics import MetricsCalculator
 from src.visualization import PermanenceVisualizer
 from src.memory_bank import PersistentMemoryBank
+from src.depth_estimator import DepthEstimator
 
 def load_config(config_path: str) -> dict:
     if not os.path.exists(config_path):
@@ -28,7 +29,8 @@ def process_single_video(
     output_base_dir: str,
     config: dict,
     target_class: str = None,
-    prompts: list = None
+    prompts: list = None,
+    depth_estimator: DepthEstimator = None
 ):
     print(f"\n==================================================")
     print(f" PROCESSING VIDEO: {video_path}")
@@ -109,6 +111,32 @@ def process_single_video(
         )
         print(f"[INFO] 50% Milestone Persistent Memory Bank ACTIVE.")
 
+    # 3D Depth-Aware Occlusion Module (Phase 2)
+    depth_cfg = config.get("depth", {})
+    depth_enabled = depth_cfg.get("enabled", True)
+    depth_margin = float(depth_cfg.get("margin", 0.02))
+    active_depth_estimator = None
+    if depth_enabled:
+        if depth_estimator is not None:
+            active_depth_estimator = depth_estimator
+            active_depth_estimator.reset()
+        else:
+            try:
+                active_depth_estimator = DepthEstimator(
+                    model_name=depth_cfg.get("model_name", "depth-anything/Depth-Anything-V2-Small-hf"),
+                    device=device,
+                    temporal_smoothing=depth_cfg.get("temporal_smoothing", True),
+                    ema_alpha=float(depth_cfg.get("ema_alpha", 0.65)),
+                    interior_ratio=float(depth_cfg.get("interior_ratio", 0.60)),
+                )
+            except Exception as e:
+                print(f"[WARNING] 3D Depth Estimator failed to initialize ({e}). Falling back to 2D baseline.")
+                active_depth_estimator = None
+    if active_depth_estimator is not None:
+        print(f"[INFO] 3D Depth-Aware Occlusion ACTIVE (margin={depth_margin}, interior_ratio={active_depth_estimator.interior_ratio}).")
+    else:
+        print("[INFO] 3D Depth-Aware Occlusion DISABLED (Running 2D Baseline).")
+
     output_video_path = os.path.join(annotated_video_dir, f"{video_basename}_annotated.mp4")
     vp.setup_writer(output_video_path)
 
@@ -122,11 +150,19 @@ def process_single_video(
     for frame_idx, frame in tqdm(vp.read_frames(), total=v_info['total_frames'], desc="Processing"):
         # Track objects with Norfair / active tracker
         raw_detections = detector_tracker.process_frame(frame, frame_idx)
+
+        # Estimate 3D relative depth map Z(x,y) if enabled
+        depth_map = active_depth_estimator.estimate_depth_map(frame) if active_depth_estimator is not None else None
         
         ghost_predictions = []
         if memory_bank is not None:
-            # Memory Bank: track reconciliation, kinematic update, dead-reckoning extrapolation
-            frame_detections, ghost_predictions = memory_bank.update(frame_idx, raw_detections)
+            # Memory Bank: track reconciliation, kinematic update, dead-reckoning extrapolation, 3D depth probing
+            frame_detections, ghost_predictions = memory_bank.update(
+                frame_idx,
+                raw_detections,
+                depth_map=depth_map,
+                depth_estimator=active_depth_estimator,
+            )
             persistent_detections_history.extend(frame_detections)
 
             # Check if a new recovery or plain-sight attribute audit occurred
@@ -149,13 +185,14 @@ def process_single_video(
             last_print_frame = frame_idx
             rows = []
             for d in frame_detections:
+                z_str = f" | Z: {d['depth_z']:.2f}" if d.get('depth_z') is not None else ""
                 rows.append(
                     f"   [ID {d.get('track_id', '?')}] {d.get('class_name', 'obj'):<6} "
                     f"Conf: {d.get('confidence', 0)*100:>4.1f}% | "
                     f"Size: {d.get('width', 0):>3.0f}x{d.get('height', 0):<3.0f} ({d.get('area', 0):>6.0f}px) | "
                     f"AR: {d.get('aspect_ratio', 1.0):>4.2f} ({d.get('shape_type', 'N/A'):<17}) | "
                     f"Color: {d.get('color', 'N/A'):<7} | "
-                    f"Pos: ({d.get('center_x', 0):>4.0f}, {d.get('center_y', 0):>4.0f})"
+                    f"Pos: ({d.get('center_x', 0):>4.0f}, {d.get('center_y', 0):>4.0f}){z_str}"
                 )
             if rows:
                 print(f"\n--- [Frame {frame_idx:03d}/{v_info['total_frames']}] Active Entity Attributes ---")
@@ -183,6 +220,7 @@ def process_single_video(
     # 4b. Export Memory Bank Lifecycle & Recoveries CSVs
     memory_metrics = None
     attribute_audits_csv = None
+    lifecycle_df = None
     if memory_bank is not None:
         lifecycle_csv = os.path.join(reports_dir, f"{video_basename}_memory_lifecycle.csv")
         recoveries_csv = os.path.join(reports_dir, f"{video_basename}_memory_recoveries.csv")
@@ -220,7 +258,13 @@ def process_single_video(
 
     # 6. Research Metrics Calculation
     metrics_calc = MetricsCalculator(v_info)
-    summary_report = metrics_calc.compute_metrics(detections_df, events_df, memory_metrics=memory_metrics)
+    summary_report = metrics_calc.compute_metrics(
+        detections_df,
+        events_df,
+        memory_metrics=memory_metrics,
+        lifecycle_df=lifecycle_df,
+        depth_margin=depth_margin,
+    )
     metrics_calc.save_reports(summary_report, reports_dir)
 
     # 7. Plots Generation
@@ -265,6 +309,17 @@ def process_single_video(
         print(f"  Track Fragmentations:          {mta.get('track_fragmentations', 0)}")
         print(f"  Model Performance Grade:       {mta.get('model_performance_grade', 'N/A')}")
 
+    ovr = summary_report.get('occlusion_veracity_metrics', {})
+    if ovr:
+        print(f"\nOcclusion Veracity & 3D Depth Diagnostics (OVR):")
+        print(f"  Occlusion Veracity Ratio (OVR): {ovr.get('occlusion_veracity_ratio_pct', 100.0):.2f}%")
+        print(f"  Verified True Occlusions:       {ovr.get('verified_true_occlusions', 0)}")
+        print(f"  Phantom Vanishing Glitches:     {ovr.get('phantom_disappearances', 0)}")
+        if ovr.get('depth_3d_enabled', False):
+            print(f"  3D Track Occlusions Verified:   {ovr.get('verified_3d_track_occlusions', 0)}")
+            print(f"  3D Scene Occlusions Verified:   {ovr.get('verified_3d_scene_occlusions', 0)}")
+            print(f"  In-Front False Pos Rejected:    {ovr.get('rejected_in_front_false_positives', 0)}")
+
     print(f"\nPhysical World Model Accuracy & Violation Evaluation (AI Video Quality):")
     print(f"  Physical World Model Accuracy (PWMA): {m.get('physical_world_model_accuracy_pct', 0.0):.2f}%")
     print(f"  Physical Violation Rate:              {m.get('physical_violation_rate_per_min', 0.0):.2f} violations/min")
@@ -298,6 +353,7 @@ def main():
     parser.add_argument("--prompts", type=str, default=None, help="Comma-separated open-vocabulary text prompts for YOLO-World (e.g. 'ball, box')")
     parser.add_argument("--config", type=str, default="config/config.yaml", help="Path to YAML configuration file")
     parser.add_argument("--tracker", type=str, default=None, choices=["norfair", "bytetrack"], help="Tracking engine ('norfair' or 'bytetrack')")
+    parser.add_argument("--no_depth", action="store_true", help="Disable 3D Depth-Aware Occlusion (run Phase-1 2D baseline)")
 
     args = parser.parse_args()
 
@@ -305,6 +361,23 @@ def main():
     config = load_config(args.config)
     if args.tracker:
         config.setdefault("tracker", {})["type"] = args.tracker
+    if args.no_depth:
+        config.setdefault("depth", {})["enabled"] = False
+
+    # Pre-initialize shared DepthEstimator once across batch runs if enabled
+    shared_depth_estimator = None
+    depth_cfg = config.get("depth", {})
+    if depth_cfg.get("enabled", True) and args.input_dir:
+        try:
+            shared_depth_estimator = DepthEstimator(
+                model_name=depth_cfg.get("model_name", "depth-anything/Depth-Anything-V2-Small-hf"),
+                device=config.get("model", {}).get("device", "0"),
+                temporal_smoothing=depth_cfg.get("temporal_smoothing", True),
+                ema_alpha=float(depth_cfg.get("ema_alpha", 0.65)),
+                interior_ratio=float(depth_cfg.get("interior_ratio", 0.60)),
+            )
+        except Exception as e:
+            print(f"[WARNING] Could not pre-initialize DepthEstimator ({e}).")
 
     parsed_prompts = [p.strip() for p in args.prompts.split(",")] if args.prompts else None
 
@@ -330,7 +403,14 @@ def main():
             sys.exit(1)
         print(f"[INFO] Found {len(video_files)} video(s) in '{args.input_dir}' for batch processing.")
         for v_path in video_files:
-            process_single_video(v_path, args.output, config, target_class=args.target, prompts=parsed_prompts)
+            process_single_video(
+                v_path,
+                args.output,
+                config,
+                target_class=args.target,
+                prompts=parsed_prompts,
+                depth_estimator=shared_depth_estimator,
+            )
     else:
         if not os.path.exists(args.input):
             print(f"[ERROR] Input video '{args.input}' not found.")

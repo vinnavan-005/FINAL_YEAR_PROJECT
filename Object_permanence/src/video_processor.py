@@ -142,7 +142,10 @@ class VideoProcessor:
 
                     # Badge: "[OCCLUDED] Ball | ID 1 (t-5) | Color: Purple"
                     g_color_name = ghost.get('color', 'N/A')
-                    ghost_label = f"[OCCLUDED] {g_cls.capitalize()} | ID {gt_id} (t-{g_gap}) | {g_color_name}"
+                    g_z_pre = ghost.get('pre_occlusion_depth_z')
+                    g_z_scene = ghost.get('ghost_scene_depth_z')
+                    depth_suffix = f" | Z:{g_z_pre:.2f}/Sc:{g_z_scene:.2f}" if (g_z_pre is not None and g_z_scene is not None) else ""
+                    ghost_label = f"[OCCLUDED] {g_cls.capitalize()} | ID {gt_id} (t-{g_gap}) | {g_color_name}{depth_suffix}"
                     (gl_w, gl_h), _ = cv2.getTextSize(ghost_label, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)
                     gl_y1 = max(gy1_c - gl_h - 8, 0)
                     gl_y2 = gl_y1 + gl_h + 6
@@ -181,9 +184,11 @@ class VideoProcessor:
 
             # Two-line Label badge:
             # Line 1: "Ball | ID 1 [VISIBLE] (0.92)"
-            # Line 2: "95x91px | AR: 1.04 | Purple"
+            # Line 2: "95x91px | AR: 1.04 | Purple | Z:0.72"
+            z_val = det.get('depth_z')
+            z_str = f" | Z:{z_val:.2f}" if z_val is not None else ""
             line1 = f"{class_name.capitalize()} | ID {track_id} | {conf:.2f}"
-            line2 = f"{w_val:.0f}x{h_val:.0f} | AR:{ar_val:.2f} | {col_val}"
+            line2 = f"{w_val:.0f}x{h_val:.0f} | AR:{ar_val:.2f} | {col_val}{z_str}"
             
             (l1_w, l1_h), _ = cv2.getTextSize(line1, cv2.FONT_HERSHEY_SIMPLEX, 0.44, 1)
             (l2_w, l2_h), _ = cv2.getTextSize(line2, cv2.FONT_HERSHEY_SIMPLEX, 0.38, 1)
