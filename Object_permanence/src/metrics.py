@@ -728,6 +728,11 @@ Physical Commonsense Verdict:         {m.get('physical_commonsense_verdict', 'N/
         mb_section = ""
         if summary.get("memory_bank_metrics"):
             mb = summary["memory_bank_metrics"]
+            reid_line = ""
+            if mb.get("osnet_reid_enabled"):
+                sim_val = mb.get("mean_reid_similarity")
+                sim_str = f"{sim_val:.4f}" if sim_val is not None else "N/A (No Occlusion Recovery)"
+                reid_line = f"\nOSNet Re-ID Similarity:        {sim_str}"
             mb_section = f"""
 --------------------------------------------------
  PERSISTENT MEMORY BANK METRICS
@@ -737,7 +742,7 @@ Total Occlusion Episodes:      {mb.get('total_occlusion_episodes', 0)}
 Successful Memory Recoveries:  {mb.get('successful_memory_recoveries', 0)}
 MEMORY RECOVERY RATE:          {mb.get('memory_recovery_rate_pct', 0.0):.2f}%
 Mean Dead-Reckoning Error:     {mb.get('mean_trajectory_prediction_error_px', 0.0):.2f} px
-Max Occlusion Gap Survived:    {mb.get('max_occlusion_gap_survived_frames', 0)} frames
+Max Occlusion Gap Survived:    {mb.get('max_occlusion_gap_survived_frames', 0)} frames{reid_line}
 """
 
         report_text = f"""==================================================

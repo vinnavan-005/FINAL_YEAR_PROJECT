@@ -42,3 +42,11 @@ depth:
   ema_alpha: 0.65
   margin: 0.02              # Z_obj > Z_barrier + margin required for valid 3D occlusion
   interior_ratio: 0.60      # Trimmed inner core sampling to eliminate boundary bleeding
+
+reid:
+  enabled: true
+  weights_path: weights/reid/osnet_x1_0_imagenet.pth
+  min_similarity: 0.30          # Reject severe visual mismatches when Re-ID is active
+  strong_match_thresh: 0.72     # Relax spatial corridor for curved occlusions if visual match is strong
+  appearance_weight: 0.35       # Weight of (1 - cosine_sim) in Memory Bank Re-ID matching cost
+  proto_ema_alpha: 0.20         # EMA update rate for visual appearance prototype

@@ -5,6 +5,17 @@ import numpy as np
 import pandas as pd
 
 
+def _cosine_similarity(v1: np.ndarray, v2: np.ndarray) -> float:
+    """Computes cosine similarity between two embedding vectors."""
+    if v1 is None or v2 is None:
+        return 0.0
+    n1 = float(np.linalg.norm(v1))
+    n2 = float(np.linalg.norm(v2))
+    if n1 < 1e-8 or n2 < 1e-8:
+        return 0.0
+    return float(np.dot(v1, v2) / (n1 * n2))
+
+
 def calculate_delta_e(lab1: tuple, lab2: tuple) -> float:
     """Euclidean distance in CIELAB color space (CIE76 metric)."""
     if not lab1 or not lab2:
@@ -64,12 +75,18 @@ class MemoryTrackSlot:
         self.confidence_decay = float(confidence)
 
         # Attribute tracking (shape, size, aspect ratio, color, 3D depth)
-        self.baseline_attributes = dict(attributes or {})
-        self.current_attributes = dict(attributes or {})
+        clean_attrs = {k: v for k, v in (attributes or {}).items() if k != "reid_embedding"}
+        self.baseline_attributes = dict(clean_attrs)
+        self.current_attributes = dict(clean_attrs)
         self.pre_occlusion_attributes = None
         self.morph_count = 0
-        self.last_depth_z = attributes.get("depth_z") if attributes else None
+        self.last_depth_z = clean_attrs.get("depth_z")
         self.pre_occlusion_depth_z = None
+
+        # Deep visual appearance Re-ID embedding prototype (OSNet 512-D)
+        init_emb = attributes.get("reid_embedding") if attributes else None
+        self.reid_embedding = np.array(init_emb, dtype=np.float32) if init_emb is not None else None
+        self.pre_occlusion_embedding = None
         
         # Appearance prototype & temporal hysteresis accumulator (ObjectLedger principle)
         self.appearance_prototype_lab = attributes.get("lab") if attributes else None
@@ -84,10 +101,23 @@ class MemoryTrackSlot:
             self.class_name = class_name
         if attributes:
             self.current_attributes = dict(attributes)
+            self.current_attributes.pop("reid_embedding", None)
             if not self.baseline_attributes:
-                self.baseline_attributes = dict(attributes)
+                self.baseline_attributes = dict(self.current_attributes)
             if attributes.get("depth_z") is not None:
                 self.last_depth_z = attributes.get("depth_z")
+
+            # Smoothly update OSNet appearance prototype when visible
+            new_emb = attributes.get("reid_embedding")
+            if new_emb is not None:
+                new_vec = np.array(new_emb, dtype=np.float32)
+                if self.reid_embedding is None:
+                    self.reid_embedding = new_vec
+                else:
+                    blended = 0.80 * self.reid_embedding + 0.20 * new_vec
+                    norm = float(np.linalg.norm(blended))
+                    if norm > 1e-8:
+                        self.reid_embedding = (blended / norm).astype(np.float32)
             
             # Smoothly update appearance prototype if observation is within normal illumination envelope
             new_lab = attributes.get("lab")
@@ -160,6 +190,7 @@ class MemoryTrackSlot:
             self.state = ObjectVisibilityState.OCCLUDED
             self.pre_occlusion_attributes = dict(self.current_attributes)
             self.pre_occlusion_depth_z = self.last_depth_z
+            self.pre_occlusion_embedding = self.reid_embedding.copy() if self.reid_embedding is not None else None
 
         # Extrapolate centroid position using current velocity
         last_cx, last_cy = self.history_centroids[-1]
@@ -242,13 +273,20 @@ class PersistentMemoryBank:
         frame_height: int = 1080,
         max_reappearance_gap: int = 90,
         spatial_proximity_thresh: float = 0.35,
-        size_similarity_thresh: float = 0.60
+        size_similarity_thresh: float = 0.60,
+        reid_min_similarity: float = 0.30,
+        reid_strong_match_thresh: float = 0.72,
+        reid_appearance_weight: float = 0.35,
     ):
         self.frame_width = frame_width
         self.frame_height = frame_height
         self.max_reappearance_gap = max_reappearance_gap
         self.spatial_proximity_thresh = spatial_proximity_thresh
         self.size_similarity_thresh = size_similarity_thresh
+        self.reid_min_similarity = reid_min_similarity
+        self.reid_strong_match_thresh = reid_strong_match_thresh
+        self.reid_appearance_weight = reid_appearance_weight
+        self.reid_active = False
         self.diagonal = math.sqrt(frame_width**2 + frame_height**2) if (frame_width and frame_height) else 1.0
         
         # Memory state storage
@@ -263,19 +301,32 @@ class PersistentMemoryBank:
         self.recovery_events = []
         self.attribute_audits = []
 
+    @staticmethod
+    def _build_enhanced_detection(det: dict, raw_track_id: int, master_id: int, slot: MemoryTrackSlot, vx: float = None, vy: float = None) -> dict:
+        """Copies a detection record with persistent track metadata and strips large embedding arrays."""
+        det_copy = {k: v for k, v in det.items() if k != "reid_embedding"}
+        det_copy["raw_track_id"] = raw_track_id
+        det_copy["track_id"] = master_id
+        det_copy["memory_state"] = slot.state.value
+        det_copy["velocity_x"] = round(float(slot.velocity[0]), 2) if vx is None else vx
+        det_copy["velocity_y"] = round(float(slot.velocity[1]), 2) if vy is None else vy
+        return det_copy
+
     def update(
         self,
         frame_idx: int,
         detections: list[dict],
         depth_map: np.ndarray = None,
-        depth_estimator=None
+        depth_estimator=None,
+        frame: np.ndarray = None,
+        reid_extractor=None,
     ) -> tuple[list[dict], list[dict]]:
         """
         Processes one video frame:
         1. Associates detections with existing memory slots or performs memory re-ID.
         2. Extrapolates missing slots using dead-reckoning.
         3. Measures attribute consistency (shape, scale, color) across occlusions.
-        4. Samples 3D depth Z(x,y) for visible objects and predicted occlusion regions.
+        4. Samples 3D depth Z(x,y) and extracts OSNet 512-D appearance embeddings.
         5. Returns (enhanced_active_detections, ghost_predictions_for_occluded_objects).
         """
         if depth_map is not None and depth_estimator is not None:
@@ -287,6 +338,15 @@ class PersistentMemoryBank:
                         interior_ratio=getattr(depth_estimator, "interior_ratio", 0.6),
                     )
                     det["depth_z"] = round(d_stats["median_depth"], 4)
+
+        if frame is not None and reid_extractor is not None and getattr(reid_extractor, "enabled", False) and detections:
+            self.reid_active = True
+            boxes_need_emb = [(i, (d["x1"], d["y1"], d["x2"], d["y2"])) for i, d in enumerate(detections) if d.get("reid_embedding") is None]
+            if boxes_need_emb:
+                embs = reid_extractor.extract_embeddings(frame, [b for _, b in boxes_need_emb])
+                for (det_i, _), emb in zip(boxes_need_emb, embs):
+                    if emb is not None:
+                        detections[det_i]["reid_embedding"] = emb
 
         active_master_ids_this_frame = set()
         enhanced_detections = []
@@ -377,14 +437,7 @@ class PersistentMemoryBank:
                     # Continuous tracking confirmation
                     slot.update_visible(frame_idx, box, conf, class_name, attributes=det)
                     active_master_ids_this_frame.add(master_id)
-                    
-                    det_copy = dict(det)
-                    det_copy["raw_track_id"] = raw_track_id
-                    det_copy["track_id"] = master_id
-                    det_copy["memory_state"] = slot.state.value
-                    det_copy["velocity_x"] = round(float(slot.velocity[0]), 2)
-                    det_copy["velocity_y"] = round(float(slot.velocity[1]), 2)
-                    enhanced_detections.append(det_copy)
+                    enhanced_detections.append(self._build_enhanced_detection(det, raw_track_id, master_id, slot))
                     continue
 
             unmatched_detections.append(det)
@@ -409,9 +462,11 @@ class PersistentMemoryBank:
             best_slot = None
             best_cost = float("inf")
             best_spatial_err = 0.0
+            best_reid_sim = None
+            det_emb = det.get("reid_embedding")
 
             # Robust spatial proximity threshold (generative video motion corridor)
-            effective_proximity_thresh = max(0.35, self.spatial_proximity_thresh)
+            base_proximity_thresh = max(0.35, self.spatial_proximity_thresh)
 
             for slot in candidate_slots:
                 if slot.track_id in active_master_ids_this_frame:
@@ -429,8 +484,26 @@ class PersistentMemoryBank:
                 area_ratio = det_area / last_area
                 size_diff = abs(area_ratio - 1.0)
 
-                # Cost function: 70% normalized spatial proximity + 30% scale deviation
-                cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
+                # Visual appearance embedding similarity (OSNet 512-D)
+                slot_emb = slot.pre_occlusion_embedding if slot.pre_occlusion_embedding is not None else slot.reid_embedding
+                reid_sim = None
+                effective_proximity_thresh = base_proximity_thresh
+
+                if slot_emb is not None and det_emb is not None:
+                    reid_sim = _cosine_similarity(slot_emb, det_emb)
+                    # Reject severe visual appearance mismatches across entities
+                    if reid_sim < self.reid_min_similarity:
+                        continue
+                    # Relax spatial corridor for curved/extended gaps when OSNet strongly matches appearance
+                    if reid_sim >= self.reid_strong_match_thresh:
+                        effective_proximity_thresh = max(base_proximity_thresh, 0.55)
+                    w_app = self.reid_appearance_weight
+                    w_kin = 1.0 - w_app
+                    kin_cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
+                    cost = (w_kin * kin_cost) + (w_app * max(0.0, 1.0 - reid_sim))
+                else:
+                    # Fallback 2D kinematic cost when Re-ID is disabled
+                    cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
 
                 # Allow partial emergence slivers (when an object emerges from behind an occluder)
                 size_acceptable = (size_diff <= self.size_similarity_thresh) or (area_ratio >= 0.20 and norm_dist <= effective_proximity_thresh * 0.75)
@@ -440,6 +513,7 @@ class PersistentMemoryBank:
                         best_cost = cost
                         best_slot = slot
                         best_spatial_err = spatial_dist
+                        best_reid_sim = reid_sim
 
             if best_slot is not None:
                 # SUCCESSFUL MEMORY RECOVERY
@@ -514,6 +588,7 @@ class PersistentMemoryBank:
                     "occlusion_gap_frames": best_slot.frames_occluded,
                     "prediction_error_px": round(best_spatial_err, 2),
                     "matching_cost": round(best_cost, 4),
+                    "reid_similarity": round(best_reid_sim, 4) if best_reid_sim is not None else None,
                     "event": "MEMORY_RECOVERY_SUCCESS",
                     "color_pre": color_pre,
                     "color_post": color_post,
@@ -526,14 +601,7 @@ class PersistentMemoryBank:
                 # Restore slot to VISIBLE with new attributes
                 best_slot.update_visible(frame_idx, box, conf, class_name, attributes=det)
                 active_master_ids_this_frame.add(master_id)
-                
-                det_copy = dict(det)
-                det_copy["raw_track_id"] = raw_track_id
-                det_copy["track_id"] = master_id
-                det_copy["memory_state"] = best_slot.state.value
-                det_copy["velocity_x"] = round(float(best_slot.velocity[0]), 2)
-                det_copy["velocity_y"] = round(float(best_slot.velocity[1]), 2)
-                enhanced_detections.append(det_copy)
+                enhanced_detections.append(self._build_enhanced_detection(det, raw_track_id, master_id, best_slot))
             else:
                 # Brand new entity
                 if raw_track_id != -1 and raw_track_id not in self.tracker_id_to_master_id:
@@ -553,14 +621,7 @@ class PersistentMemoryBank:
                 )
                 self.slots[master_id] = new_slot
                 active_master_ids_this_frame.add(master_id)
-
-                det_copy = dict(det)
-                det_copy["raw_track_id"] = raw_track_id
-                det_copy["track_id"] = master_id
-                det_copy["memory_state"] = new_slot.state.value
-                det_copy["velocity_x"] = 0.0
-                det_copy["velocity_y"] = 0.0
-                enhanced_detections.append(det_copy)
+                enhanced_detections.append(self._build_enhanced_detection(det, raw_track_id, master_id, new_slot, vx=0.0, vy=0.0))
 
         # 3. Predict dead-reckoning for slots NOT detected in this frame
         ghost_predictions = []
@@ -637,8 +698,9 @@ class PersistentMemoryBank:
         if not self.recovery_events:
             return pd.DataFrame(columns=[
                 "frame", "master_track_id", "raw_tracker_id", "class_name",
-                "occlusion_gap_frames", "prediction_error_px", "matching_cost", "event",
-                "color_pre", "color_post", "color_preserved", "size_consistency_pct", "shape_consistency_pct"
+                "occlusion_gap_frames", "prediction_error_px", "matching_cost", "reid_similarity",
+                "event", "color_pre", "color_post", "color_preserved",
+                "size_consistency_pct", "shape_consistency_pct"
             ])
         return pd.DataFrame(self.recovery_events)
 
@@ -739,6 +801,9 @@ class PersistentMemoryBank:
         mean_attr_stability = round(float(np.mean(attr_scores)), 2) if attr_scores else 100.0
         morphed_count = sum(1 for a in self.attribute_audits if a.get("morphing_detected", False))
 
+        reid_sims = [e["reid_similarity"] for e in self.recovery_events if e.get("reid_similarity") is not None]
+        mean_reid_sim = round(float(np.mean(reid_sims)), 4) if reid_sims else None
+
         return {
             "total_occlusion_episodes": total_episodes,
             "successful_memory_recoveries": successful_recoveries,
@@ -747,5 +812,7 @@ class PersistentMemoryBank:
             "max_occlusion_gap_survived_frames": max_occlusion_survived,
             "mean_attribute_stability_pct": mean_attr_stability,
             "persistent_entities_count": len(self.slots),
-            "morphing_events_count": morphed_count
+            "morphing_events_count": morphed_count,
+            "osnet_reid_enabled": self.reid_active,
+            "mean_reid_similarity": mean_reid_sim,
         }

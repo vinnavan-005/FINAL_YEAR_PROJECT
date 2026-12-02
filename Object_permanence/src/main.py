@@ -16,6 +16,7 @@ from src.metrics import MetricsCalculator
 from src.visualization import PermanenceVisualizer
 from src.memory_bank import PersistentMemoryBank
 from src.depth_estimator import DepthEstimator
+from src.reid_extractor import DeepReIDExtractor
 
 def load_config(config_path: str) -> dict:
     if not os.path.exists(config_path):
@@ -30,7 +31,8 @@ def process_single_video(
     config: dict,
     target_class: str = None,
     prompts: list = None,
-    depth_estimator: DepthEstimator = None
+    depth_estimator: DepthEstimator = None,
+    reid_extractor: DeepReIDExtractor = None,
 ):
     print(f"\n==================================================")
     print(f" PROCESSING VIDEO: {video_path}")
@@ -96,8 +98,9 @@ def process_single_video(
         norfair_past_detections_length=tracker_cfg.get("past_detections_length", 5)
     )
 
-    # 50% Milestone: Initialize Persistent Memory Bank
+    # 50% Milestone + Stage 3 Re-ID: Initialize Persistent Memory Bank
     mem_cfg = config.get("memory_bank", {})
+    reid_cfg = config.get("reid", {})
     mem_enabled = mem_cfg.get("enabled", True)
     render_ghost_boxes = mem_cfg.get("render_ghost_boxes", True)
     memory_bank = None
@@ -107,9 +110,32 @@ def process_single_video(
             frame_height=v_info['height'],
             max_reappearance_gap=mem_cfg.get("max_reappearance_gap", 90),
             spatial_proximity_thresh=mem_cfg.get("spatial_proximity_thresh", 0.35),
-            size_similarity_thresh=mem_cfg.get("size_similarity_thresh", 0.60)
+            size_similarity_thresh=mem_cfg.get("size_similarity_thresh", 0.60),
+            reid_min_similarity=float(reid_cfg.get("min_similarity", 0.30)),
+            reid_strong_match_thresh=float(reid_cfg.get("strong_match_thresh", 0.72)),
+            reid_appearance_weight=float(reid_cfg.get("appearance_weight", 0.35)),
         )
         print(f"[INFO] 50% Milestone Persistent Memory Bank ACTIVE.")
+
+    # Stage 3: Deep Visual Feature Re-ID (OSNet-x1.0)
+    reid_enabled = reid_cfg.get("enabled", True)
+    active_reid_extractor = None
+    if reid_enabled and mem_enabled:
+        if reid_extractor is not None:
+            active_reid_extractor = reid_extractor
+        else:
+            try:
+                active_reid_extractor = DeepReIDExtractor(
+                    weights_path=reid_cfg.get("weights_path", "weights/reid/osnet_x1_0_imagenet.pth"),
+                    device=device,
+                )
+            except Exception as e:
+                print(f"[WARNING] OSNet Re-ID failed to initialize ({e}). Proceeding with kinematic Re-ID.")
+                active_reid_extractor = None
+    if active_reid_extractor is not None:
+        print(f"[INFO] Stage 3 Deep Visual Re-ID ACTIVE (OSNet-x1.0 512-D embeddings, weight={reid_cfg.get('appearance_weight', 0.35)}).")
+    else:
+        print("[INFO] Stage 3 Deep Visual Re-ID DISABLED (Running kinematic + scale cost only).")
 
     # 3D Depth-Aware Occlusion Module (Phase 2)
     depth_cfg = config.get("depth", {})
@@ -162,6 +188,8 @@ def process_single_video(
                 raw_detections,
                 depth_map=depth_map,
                 depth_estimator=active_depth_estimator,
+                frame=frame,
+                reid_extractor=active_reid_extractor,
             )
             persistent_detections_history.extend(frame_detections)
 
@@ -297,6 +325,10 @@ def process_single_video(
         print(f"  Mean Dead-Reckon Error: {memory_metrics['mean_trajectory_prediction_error_px']:.2f} px")
         print(f"  Max Occlusion Survived: {memory_metrics['max_occlusion_gap_survived_frames']} frames")
         print(f"  Mean Attribute Stability: {memory_metrics.get('mean_attribute_stability_pct', 100.0):.2f}%")
+        if memory_metrics.get("osnet_reid_enabled"):
+            sim_val = memory_metrics.get("mean_reid_similarity")
+            sim_str = f"{sim_val:.4f}" if sim_val is not None else "N/A"
+            print(f"  OSNet Re-ID Similarity: {sim_str}")
 
     mta = summary_report.get('model_tracking_accuracy_metrics', {})
     if mta:
@@ -354,6 +386,7 @@ def main():
     parser.add_argument("--config", type=str, default="config/config.yaml", help="Path to YAML configuration file")
     parser.add_argument("--tracker", type=str, default=None, choices=["norfair", "bytetrack"], help="Tracking engine ('norfair' or 'bytetrack')")
     parser.add_argument("--no_depth", action="store_true", help="Disable 3D Depth-Aware Occlusion (run Phase-1 2D baseline)")
+    parser.add_argument("--no_reid", action="store_true", help="Disable Stage 3 OSNet Deep Visual Re-ID (run kinematic cost only)")
 
     args = parser.parse_args()
 
@@ -363,10 +396,14 @@ def main():
         config.setdefault("tracker", {})["type"] = args.tracker
     if args.no_depth:
         config.setdefault("depth", {})["enabled"] = False
+    if args.no_reid:
+        config.setdefault("reid", {})["enabled"] = False
 
-    # Pre-initialize shared DepthEstimator once across batch runs if enabled
+    # Pre-initialize shared DepthEstimator & DeepReIDExtractor once across batch runs if enabled
     shared_depth_estimator = None
+    shared_reid_extractor = None
     depth_cfg = config.get("depth", {})
+    reid_cfg = config.get("reid", {})
     if depth_cfg.get("enabled", True) and args.input_dir:
         try:
             shared_depth_estimator = DepthEstimator(
@@ -378,6 +415,15 @@ def main():
             )
         except Exception as e:
             print(f"[WARNING] Could not pre-initialize DepthEstimator ({e}).")
+
+    if reid_cfg.get("enabled", True) and args.input_dir:
+        try:
+            shared_reid_extractor = DeepReIDExtractor(
+                weights_path=reid_cfg.get("weights_path", "weights/reid/osnet_x1_0_imagenet.pth"),
+                device=config.get("model", {}).get("device", "0"),
+            )
+        except Exception as e:
+            print(f"[WARNING] Could not pre-initialize DeepReIDExtractor ({e}).")
 
     parsed_prompts = [p.strip() for p in args.prompts.split(",")] if args.prompts else None
 
@@ -410,6 +456,7 @@ def main():
                 target_class=args.target,
                 prompts=parsed_prompts,
                 depth_estimator=shared_depth_estimator,
+                reid_extractor=shared_reid_extractor,
             )
     else:
         if not os.path.exists(args.input):
