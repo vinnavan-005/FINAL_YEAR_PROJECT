@@ -46,25 +46,31 @@ class MemoryTrackSlot:
         confidence: float,
         frame_idx: int,
         history_len: int = 30,
-        attributes: dict = None
+        attributes: dict = None,
+        depth_vel_alpha: float = 0.50,
     ):
         self.track_id = track_id
         self.class_name = class_name
         self.state = ObjectVisibilityState.VISIBLE
         
-        # Kinematic history buffers
+        # 3D Kinematic history buffers [X, Y, Z]
         self.history_centroids = deque(maxlen=history_len)
         self.history_boxes = deque(maxlen=history_len)
         self.history_areas = deque(maxlen=history_len)
+        self.history_depths = deque(maxlen=history_len)
         self.history_frames = deque(maxlen=history_len)
         
-        # Motion vectors (pixels / frame)
-        self.velocity = np.zeros(2, dtype=np.float32)  # [vx, vy]
+        # Motion vectors (2D px/frame + 3D normalized depth/frame)
+        self.velocity = np.zeros(2, dtype=np.float32)      # [vx, vy]
         self.acceleration = np.zeros(2, dtype=np.float32)  # [ax, ay]
+        self.velocity_z = 0.0                              # vz
+        self.acceleration_z = 0.0                          # az
+        self.depth_vel_alpha = depth_vel_alpha
         
-        # Ballistic predictions during occlusion
+        # 3D Ballistic predictions during occlusion
         self.predicted_centroid = None  # (pred_x, pred_y)
         self.predicted_box = None       # (pred_x1, pred_y1, pred_x2, pred_y2)
+        self.predicted_depth_z = None   # pred_z in [0.0, 1.0]
         
         # Counters and lifetime metrics
         self.first_seen_frame = frame_idx
@@ -95,8 +101,14 @@ class MemoryTrackSlot:
         # Initialize with first detection
         self.update_visible(frame_idx, initial_box, confidence, class_name, attributes)
 
+    @property
+    def velocity_3d(self) -> tuple:
+        """Full 3D velocity vector (vx, vy, vz)."""
+        return (float(self.velocity[0]), float(self.velocity[1]), float(self.velocity_z))
+
     def update_visible(self, frame_idx: int, box: tuple, confidence: float, class_name: str = None, attributes: dict = None):
         """Updates slot with active sensory detection and refreshed physical attributes."""
+        prev_depth_z = self.last_depth_z
         if class_name:
             self.class_name = class_name
         if attributes:
@@ -105,7 +117,7 @@ class MemoryTrackSlot:
             if not self.baseline_attributes:
                 self.baseline_attributes = dict(self.current_attributes)
             if attributes.get("depth_z") is not None:
-                self.last_depth_z = attributes.get("depth_z")
+                self.last_depth_z = float(attributes.get("depth_z"))
 
             # Smoothly update OSNet appearance prototype when visible
             new_emb = attributes.get("reid_embedding")
@@ -156,10 +168,23 @@ class MemoryTrackSlot:
                 self.acceleration = (new_velocity - self.velocity) / dt
                 self.velocity = new_velocity
 
+            # Update 3D depth velocity vz with clamped single-frame jump protection
+            if prev_depth_z is not None and self.last_depth_z is not None:
+                raw_vz = (self.last_depth_z - prev_depth_z) / dt
+                instant_vz = float(np.clip(raw_vz, -0.05, 0.05))
+                if abs(self.velocity_z) < 1e-7 and len(self.history_depths) <= 1:
+                    self.velocity_z = instant_vz
+                else:
+                    new_vz = self.depth_vel_alpha * instant_vz + (1.0 - self.depth_vel_alpha) * self.velocity_z
+                    self.acceleration_z = (new_vz - self.velocity_z) / dt
+                    self.velocity_z = float(new_vz)
+
         # Append to histories
         self.history_centroids.append((cx, cy))
         self.history_boxes.append((x1, y1, x2, y2))
         self.history_areas.append(area)
+        if self.last_depth_z is not None:
+            self.history_depths.append(self.last_depth_z)
         self.history_frames.append(frame_idx)
 
         # Update state
@@ -170,6 +195,7 @@ class MemoryTrackSlot:
         self.confidence_decay = float(confidence)
         self.predicted_centroid = (cx, cy)
         self.predicted_box = (x1, y1, x2, y2)
+        self.predicted_depth_z = self.last_depth_z
 
     def predict_dead_reckoning(
         self,
@@ -196,10 +222,16 @@ class MemoryTrackSlot:
         last_cx, last_cy = self.history_centroids[-1]
         dt = self.frames_occluded
         
-        # Dead-reckoning position: P_pred = P_last + V * dt
+        # Dead-reckoning 3D position: P_pred = P_last + V * dt
         pred_cx = last_cx + float(self.velocity[0]) * dt
         pred_cy = last_cy + float(self.velocity[1]) * dt
         self.predicted_centroid = (pred_cx, pred_cy)
+
+        # Extrapolate 3D depth Z_hat(t) = clip(Z_last + vz * dt, 0.0, 1.0)
+        if self.last_depth_z is not None:
+            self.predicted_depth_z = round(float(np.clip(self.last_depth_z + self.velocity_z * dt, 0.0, 1.0)), 4)
+        else:
+            self.predicted_depth_z = None
 
         # Extrapolate bounding box keeping last known dimensions
         last_box = self.history_boxes[-1]
@@ -277,6 +309,9 @@ class PersistentMemoryBank:
         reid_min_similarity: float = 0.30,
         reid_strong_match_thresh: float = 0.72,
         reid_appearance_weight: float = 0.35,
+        kinematic_3d_enabled: bool = True,
+        kinematic_3d_weight: float = 0.15,
+        depth_vel_alpha: float = 0.50,
     ):
         self.frame_width = frame_width
         self.frame_height = frame_height
@@ -286,6 +321,9 @@ class PersistentMemoryBank:
         self.reid_min_similarity = reid_min_similarity
         self.reid_strong_match_thresh = reid_strong_match_thresh
         self.reid_appearance_weight = reid_appearance_weight
+        self.kinematic_3d_enabled = kinematic_3d_enabled
+        self.kinematic_3d_weight = kinematic_3d_weight
+        self.depth_vel_alpha = depth_vel_alpha
         self.reid_active = False
         self.diagonal = math.sqrt(frame_width**2 + frame_height**2) if (frame_width and frame_height) else 1.0
         
@@ -302,14 +340,23 @@ class PersistentMemoryBank:
         self.attribute_audits = []
 
     @staticmethod
-    def _build_enhanced_detection(det: dict, raw_track_id: int, master_id: int, slot: MemoryTrackSlot, vx: float = None, vy: float = None) -> dict:
-        """Copies a detection record with persistent track metadata and strips large embedding arrays."""
+    def _build_enhanced_detection(
+        det: dict,
+        raw_track_id: int,
+        master_id: int,
+        slot: MemoryTrackSlot,
+        vx: float = None,
+        vy: float = None,
+        vz: float = None,
+    ) -> dict:
+        """Copies a detection record with persistent 3D track metadata and strips large embedding arrays."""
         det_copy = {k: v for k, v in det.items() if k != "reid_embedding"}
         det_copy["raw_track_id"] = raw_track_id
         det_copy["track_id"] = master_id
         det_copy["memory_state"] = slot.state.value
         det_copy["velocity_x"] = round(float(slot.velocity[0]), 2) if vx is None else vx
         det_copy["velocity_y"] = round(float(slot.velocity[1]), 2) if vy is None else vy
+        det_copy["velocity_z"] = round(float(slot.velocity_z), 5) if vz is None else vz
         return det_copy
 
     def update(
@@ -462,8 +509,10 @@ class PersistentMemoryBank:
             best_slot = None
             best_cost = float("inf")
             best_spatial_err = 0.0
+            best_depth_err = None
             best_reid_sim = None
             det_emb = det.get("reid_embedding")
+            det_z = det.get("depth_z")
 
             # Robust spatial proximity threshold (generative video motion corridor)
             base_proximity_thresh = max(0.35, self.spatial_proximity_thresh)
@@ -484,6 +533,15 @@ class PersistentMemoryBank:
                 area_ratio = det_area / last_area
                 size_diff = abs(area_ratio - 1.0)
 
+                # 3D kinematic depth prediction error |Z_pred(t) - Z_det|
+                pred_z = slot.predicted_depth_z if slot.predicted_depth_z is not None else slot.last_depth_z
+                depth_err = abs(float(pred_z) - float(det_z)) if (self.kinematic_3d_enabled and pred_z is not None and det_z is not None) else None
+
+                kin_cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
+                if depth_err is not None and self.kinematic_3d_weight > 0.0:
+                    w_z = min(max(self.kinematic_3d_weight, 0.0), 0.50)
+                    kin_cost = ((1.0 - w_z) * kin_cost) + (w_z * min(depth_err * 2.0, 1.0))
+
                 # Visual appearance embedding similarity (OSNet 512-D)
                 slot_emb = slot.pre_occlusion_embedding if slot.pre_occlusion_embedding is not None else slot.reid_embedding
                 reid_sim = None
@@ -499,11 +557,10 @@ class PersistentMemoryBank:
                         effective_proximity_thresh = max(base_proximity_thresh, 0.55)
                     w_app = self.reid_appearance_weight
                     w_kin = 1.0 - w_app
-                    kin_cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
                     cost = (w_kin * kin_cost) + (w_app * max(0.0, 1.0 - reid_sim))
                 else:
-                    # Fallback 2D kinematic cost when Re-ID is disabled
-                    cost = (0.70 * norm_dist) + (0.30 * min(size_diff, 1.0))
+                    # Fallback 3D/2D kinematic cost when Re-ID is disabled
+                    cost = kin_cost
 
                 # Allow partial emergence slivers (when an object emerges from behind an occluder)
                 size_acceptable = (size_diff <= self.size_similarity_thresh) or (area_ratio >= 0.20 and norm_dist <= effective_proximity_thresh * 0.75)
@@ -513,6 +570,7 @@ class PersistentMemoryBank:
                         best_cost = cost
                         best_slot = slot
                         best_spatial_err = spatial_dist
+                        best_depth_err = depth_err
                         best_reid_sim = reid_sim
 
             if best_slot is not None:
@@ -587,6 +645,7 @@ class PersistentMemoryBank:
                     "class_name": class_name,
                     "occlusion_gap_frames": best_slot.frames_occluded,
                     "prediction_error_px": round(best_spatial_err, 2),
+                    "depth_prediction_error_z": round(best_depth_err, 4) if best_depth_err is not None else None,
                     "matching_cost": round(best_cost, 4),
                     "reid_similarity": round(best_reid_sim, 4) if best_reid_sim is not None else None,
                     "event": "MEMORY_RECOVERY_SUCCESS",
@@ -617,11 +676,12 @@ class PersistentMemoryBank:
                     initial_box=box,
                     confidence=conf,
                     frame_idx=frame_idx,
-                    attributes=det
+                    attributes=det,
+                    depth_vel_alpha=self.depth_vel_alpha,
                 )
                 self.slots[master_id] = new_slot
                 active_master_ids_this_frame.add(master_id)
-                enhanced_detections.append(self._build_enhanced_detection(det, raw_track_id, master_id, new_slot, vx=0.0, vy=0.0))
+                enhanced_detections.append(self._build_enhanced_detection(det, raw_track_id, master_id, new_slot, vx=0.0, vy=0.0, vz=0.0))
 
         # 3. Predict dead-reckoning for slots NOT detected in this frame
         ghost_predictions = []
@@ -659,10 +719,12 @@ class PersistentMemoryBank:
                         "color": slot.current_attributes.get("color", "Unknown"),
                         "aspect_ratio": slot.current_attributes.get("aspect_ratio", 1.0),
                         "pre_occlusion_depth_z": slot.pre_occlusion_depth_z,
+                        "predicted_depth_z": slot.predicted_depth_z,
                         "ghost_scene_depth_z": ghost_scene_depth_z,
+                        "velocity_z": round(float(slot.velocity_z), 5),
                     })
 
-            # Record continuous lifecycle state
+            # Record continuous 3D lifecycle state
             self.lifecycle_log.append({
                 "frame": frame_idx,
                 "master_track_id": master_id,
@@ -675,10 +737,12 @@ class PersistentMemoryBank:
                 "centroid_y": round(slot.predicted_centroid[1], 2) if slot.predicted_centroid else None,
                 "velocity_x": round(float(slot.velocity[0]), 2),
                 "velocity_y": round(float(slot.velocity[1]), 2),
+                "velocity_z": round(float(slot.velocity_z), 5),
                 "color": slot.current_attributes.get("color", "N/A"),
                 "area": slot.current_attributes.get("area", 0),
                 "depth_z": slot.last_depth_z,
                 "pre_occlusion_depth_z": slot.pre_occlusion_depth_z,
+                "predicted_depth_z": slot.predicted_depth_z,
                 "ghost_scene_depth_z": ghost_scene_depth_z,
             })
 
@@ -689,8 +753,8 @@ class PersistentMemoryBank:
             return pd.DataFrame(columns=[
                 "frame", "master_track_id", "class_name", "state",
                 "frames_visible", "frames_occluded", "confidence_decay",
-                "centroid_x", "centroid_y", "velocity_x", "velocity_y", "color", "area",
-                "depth_z", "pre_occlusion_depth_z", "ghost_scene_depth_z"
+                "centroid_x", "centroid_y", "velocity_x", "velocity_y", "velocity_z", "color", "area",
+                "depth_z", "pre_occlusion_depth_z", "predicted_depth_z", "ghost_scene_depth_z"
             ])
         return pd.DataFrame(self.lifecycle_log)
 
@@ -698,7 +762,8 @@ class PersistentMemoryBank:
         if not self.recovery_events:
             return pd.DataFrame(columns=[
                 "frame", "master_track_id", "raw_tracker_id", "class_name",
-                "occlusion_gap_frames", "prediction_error_px", "matching_cost", "reid_similarity",
+                "occlusion_gap_frames", "prediction_error_px", "depth_prediction_error_z",
+                "matching_cost", "reid_similarity",
                 "event", "color_pre", "color_post", "color_preserved",
                 "size_consistency_pct", "shape_consistency_pct"
             ])
@@ -804,6 +869,9 @@ class PersistentMemoryBank:
         reid_sims = [e["reid_similarity"] for e in self.recovery_events if e.get("reid_similarity") is not None]
         mean_reid_sim = round(float(np.mean(reid_sims)), 4) if reid_sims else None
 
+        depth_errs = [e["depth_prediction_error_z"] for e in self.recovery_events if e.get("depth_prediction_error_z") is not None]
+        mean_depth_err = round(float(np.mean(depth_errs)), 4) if depth_errs else None
+
         return {
             "total_occlusion_episodes": total_episodes,
             "successful_memory_recoveries": successful_recoveries,
@@ -815,4 +883,6 @@ class PersistentMemoryBank:
             "morphing_events_count": morphed_count,
             "osnet_reid_enabled": self.reid_active,
             "mean_reid_similarity": mean_reid_sim,
+            "kinematic_3d_enabled": bool(self.kinematic_3d_enabled and any(slot.last_depth_z is not None for slot in self.slots.values())),
+            "mean_depth_prediction_error_z": mean_depth_err,
         }

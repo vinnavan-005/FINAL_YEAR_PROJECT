@@ -433,26 +433,28 @@ class MetricsCalculator:
                             has_spatial_occluder = True
                             break
 
-            # Secondary 3D check: Dead-reckoned scene depth during early occlusion (catches untracked foreground walls/barriers)
+            # Secondary 3D check: Dead-reckoned 3D scene depth during occlusion (catches untracked foreground walls/barriers)
+            depth_ref_col = "predicted_depth_z" if "predicted_depth_z" in lifecycle_df.columns else "pre_occlusion_depth_z"
             if (
                 not is_boundary_exit
                 and not has_spatial_occluder
                 and lifecycle_df is not None
                 and not lifecycle_df.empty
                 and "ghost_scene_depth_z" in lifecycle_df.columns
-                and "pre_occlusion_depth_z" in lifecycle_df.columns
+                and depth_ref_col in lifecycle_df.columns
             ):
+                window_end = f_dis + max(5, min(missing_dur, 15))
                 occ_window = lifecycle_df[
                     (lifecycle_df["master_track_id"] == target_id)
                     & (lifecycle_df["frame"] > f_dis)
-                    & (lifecycle_df["frame"] <= f_dis + 5)
+                    & (lifecycle_df["frame"] <= window_end)
                     & (lifecycle_df["state"] == "OCCLUDED")
                 ]
-                valid_occ = occ_window.dropna(subset=["pre_occlusion_depth_z", "ghost_scene_depth_z"])
+                valid_occ = occ_window.dropna(subset=[depth_ref_col, "ghost_scene_depth_z"])
                 if not valid_occ.empty:
-                    med_pre_z = float(valid_occ["pre_occlusion_depth_z"].median())
-                    med_scene_z = float(valid_occ["ghost_scene_depth_z"].median())
-                    if (med_pre_z - med_scene_z) > depth_margin:
+                    depth_clearance = valid_occ[depth_ref_col].astype(float) - valid_occ["ghost_scene_depth_z"].astype(float)
+                    min_sustained = min(3, len(depth_clearance))
+                    if int((depth_clearance > depth_margin).sum()) >= min_sustained and float(depth_clearance.quantile(0.75)) > depth_margin:
                         has_spatial_occluder = True
                         matched_3d_scene = True
 
@@ -733,6 +735,11 @@ Physical Commonsense Verdict:         {m.get('physical_commonsense_verdict', 'N/
                 sim_val = mb.get("mean_reid_similarity")
                 sim_str = f"{sim_val:.4f}" if sim_val is not None else "N/A (No Occlusion Recovery)"
                 reid_line = f"\nOSNet Re-ID Similarity:        {sim_str}"
+            depth_kine_line = ""
+            if mb.get("kinematic_3d_enabled"):
+                dz_val = mb.get("mean_depth_prediction_error_z")
+                dz_str = f"{dz_val:.4f}" if dz_val is not None else "N/A"
+                depth_kine_line = f"\nMean 3D Depth Pred Error (Z):  {dz_str}"
             mb_section = f"""
 --------------------------------------------------
  PERSISTENT MEMORY BANK METRICS
@@ -742,7 +749,7 @@ Total Occlusion Episodes:      {mb.get('total_occlusion_episodes', 0)}
 Successful Memory Recoveries:  {mb.get('successful_memory_recoveries', 0)}
 MEMORY RECOVERY RATE:          {mb.get('memory_recovery_rate_pct', 0.0):.2f}%
 Mean Dead-Reckoning Error:     {mb.get('mean_trajectory_prediction_error_px', 0.0):.2f} px
-Max Occlusion Gap Survived:    {mb.get('max_occlusion_gap_survived_frames', 0)} frames{reid_line}
+Max Occlusion Gap Survived:    {mb.get('max_occlusion_gap_survived_frames', 0)} frames{reid_line}{depth_kine_line}
 """
 
         report_text = f"""==================================================

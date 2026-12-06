@@ -98,9 +98,10 @@ def process_single_video(
         norfair_past_detections_length=tracker_cfg.get("past_detections_length", 5)
     )
 
-    # 50% Milestone + Stage 3 Re-ID: Initialize Persistent Memory Bank
+    # 50% Milestone + Stage 3 Re-ID + Stage 4B 3D Kinematics: Initialize Persistent Memory Bank
     mem_cfg = config.get("memory_bank", {})
     reid_cfg = config.get("reid", {})
+    depth_cfg = config.get("depth", {})
     mem_enabled = mem_cfg.get("enabled", True)
     render_ghost_boxes = mem_cfg.get("render_ghost_boxes", True)
     memory_bank = None
@@ -114,8 +115,11 @@ def process_single_video(
             reid_min_similarity=float(reid_cfg.get("min_similarity", 0.30)),
             reid_strong_match_thresh=float(reid_cfg.get("strong_match_thresh", 0.72)),
             reid_appearance_weight=float(reid_cfg.get("appearance_weight", 0.35)),
+            kinematic_3d_enabled=bool(depth_cfg.get("enabled", True) and depth_cfg.get("kinematic_3d", True)),
+            kinematic_3d_weight=float(depth_cfg.get("kinematic_3d_weight", 0.15)),
+            depth_vel_alpha=float(depth_cfg.get("depth_vel_ema_alpha", 0.50)),
         )
-        print(f"[INFO] 50% Milestone Persistent Memory Bank ACTIVE.")
+        print(f"[INFO] Persistent Memory Bank ACTIVE (3D Kinematics={'ON' if memory_bank.kinematic_3d_enabled else 'OFF'}).")
 
     # Stage 3: Deep Visual Feature Re-ID (OSNet-x1.0)
     reid_enabled = reid_cfg.get("enabled", True)
@@ -329,6 +333,10 @@ def process_single_video(
             sim_val = memory_metrics.get("mean_reid_similarity")
             sim_str = f"{sim_val:.4f}" if sim_val is not None else "N/A"
             print(f"  OSNet Re-ID Similarity: {sim_str}")
+        if memory_metrics.get("kinematic_3d_enabled"):
+            dz_val = memory_metrics.get("mean_depth_prediction_error_z")
+            dz_str = f"{dz_val:.4f}" if dz_val is not None else "N/A"
+            print(f"  Mean 3D Depth Error (Z): {dz_str}")
 
     mta = summary_report.get('model_tracking_accuracy_metrics', {})
     if mta:

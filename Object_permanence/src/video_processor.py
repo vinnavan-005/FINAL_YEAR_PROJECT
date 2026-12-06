@@ -140,11 +140,13 @@ class VideoProcessor:
                     if 0 <= pcx < self.width and 0 <= pcy < self.height:
                         cv2.drawMarker(annotated, (pcx, pcy), ghost_color, cv2.MARKER_CROSS, 12, 1)
 
-                    # Badge: "[OCCLUDED] Ball | ID 1 (t-5) | Color: Purple"
+                    # Badge: "[OCCLUDED] Ball | ID 1 (t-5) | Purple | Z^:0.63/Sc:0.50"
                     g_color_name = ghost.get('color', 'N/A')
-                    g_z_pre = ghost.get('pre_occlusion_depth_z')
+                    g_z_pred = ghost.get('predicted_depth_z')
+                    if g_z_pred is None:
+                        g_z_pred = ghost.get('pre_occlusion_depth_z')
                     g_z_scene = ghost.get('ghost_scene_depth_z')
-                    depth_suffix = f" | Z:{g_z_pre:.2f}/Sc:{g_z_scene:.2f}" if (g_z_pre is not None and g_z_scene is not None) else ""
+                    depth_suffix = f" | Z^:{g_z_pred:.2f}/Sc:{g_z_scene:.2f}" if (g_z_pred is not None and g_z_scene is not None) else ""
                     ghost_label = f"[OCCLUDED] {g_cls.capitalize()} | ID {gt_id} (t-{g_gap}) | {g_color_name}{depth_suffix}"
                     (gl_w, gl_h), _ = cv2.getTextSize(ghost_label, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)
                     gl_y1 = max(gy1_c - gl_h - 8, 0)

@@ -42,6 +42,9 @@ depth:
   ema_alpha: 0.65
   margin: 0.02              # Z_obj > Z_barrier + margin required for valid 3D occlusion
   interior_ratio: 0.60      # Trimmed inner core sampling to eliminate boundary bleeding
+  kinematic_3d: true        # Stage 4B: Full 3D [X, Y, Z, vx, vy, vz] velocity & dead-reckoning
+  depth_vel_ema_alpha: 0.50 # EMA smoothing for depth velocity vz (units/frame)
+  kinematic_3d_weight: 0.15 # Weight of 3D depth error |Z_pred - Z_det| in Re-ID matching cost
 
 reid:
   enabled: true

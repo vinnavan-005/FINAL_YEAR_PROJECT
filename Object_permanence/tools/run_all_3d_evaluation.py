@@ -107,6 +107,7 @@ def run_all_videos_3d(
                         "in_front_rejected": ovr.get("rejected_in_front_false_positives", 0),
                         "phantom_vanishings": ovr.get("phantom_disappearances", 0),
                         "mean_reid_sim": mb.get("mean_reid_similarity"),
+                        "mean_depth_err_z": mb.get("mean_depth_prediction_error_z"),
                         "sai_pct": m.get("semantic_alignment_index_pct", 100.0),
                         "pvr_per_min": m.get("physical_violation_rate_per_min", 0.0),
                         "elapsed_sec": round(time.time() - t0, 2),
