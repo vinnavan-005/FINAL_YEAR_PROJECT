@@ -1,0 +1,3 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+68,1,4,person,57,161.48,0.6971,0.4306,0.6007,MEMORY_RECOVERY_SUCCESS,Blue,Blue,True,21.81,81.36
+76,1,5,person,5,12.44,0.0204,0.0786,0.8357,MEMORY_RECOVERY_SUCCESS,Blue,Blue,True,93.14,100.0

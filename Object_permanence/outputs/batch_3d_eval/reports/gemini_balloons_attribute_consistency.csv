@@ -1,0 +1,6 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+77,9,10,balloon,61,68.76x26.59 (1828px),59.68x92.51 (5522px),33.11,AR 2.59 (Horizontal Oblong),AR 0.65 (Vertical Oblong),25.1,Orange,Yellow,True,43.28,True
+209,42,49,car,2,139.8x105.06 (14687px),142.53x105.27 (15005px),97.89,AR 1.33 (Horizontal Oblong),AR 1.35 (Horizontal Oblong),98.52,Black,Black,True,98.56,False
+225,38,51,car,6,141.03x105.8 (14921px),140.96x107.28 (15122px),98.67,AR 1.33 (Horizontal Oblong),AR 1.31 (Horizontal Oblong),98.5,Grey,Grey,True,98.87,False
+230,50,52,person,2,15.55x33.09 (515px),14.91x33.7 (503px),97.63,AR 0.47 (Vertical Oblong),AR 0.44 (Vertical Oblong),93.62,Black,Black,True,96.5,False
+239,37,53,bus,2,40.81x29.71 (1213px),40.52x32.07 (1299px),93.31,AR 1.37 (Horizontal Oblong),AR 1.26 (Horizontal Oblong),91.97,Grey,Grey,True,94.11,False

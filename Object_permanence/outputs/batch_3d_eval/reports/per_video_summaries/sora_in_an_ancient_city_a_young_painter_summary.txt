@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_in_an_ancient_city_a_young_painter.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      16
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  21
+Reappearance Events:         17
+  - Successful Re-IDs:       16
+  - Identity Switches:       1
+Permanent Losses (Vanished): 4
+Attribute Morphing Events:   11
+TOTAL PHYSICAL VIOLATIONS:   16
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        93.75%
+OBJECT PERMANENCE SCORE:     94.12%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        77.08%
+Bounding Box IoU Smoothness:          93.64%
+Mean Spatial Jitter:                  2.15 px/frame
+Mean Detection Confidence:            57.56% (±21.85%)
+Track Lifespan Coverage Ratio:        80.53%
+Track Fragmentations:                 19
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       80.95%
+Verified True Physical Occlusions:    17
+Phantom Generative Vanishings:        3
+Transient Detector Dropouts:          1
+Veracity Diagnosis Verdict:           MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     7
+  - Verified 3D Scene Occlusions:     6
+  - In-Front False Positives Rejected:3
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        96.56%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              96.56%
+Mean Class Entropy H(C):               0.080
+Transient Label Hallucinations:        9 frames
+Target Prompt Entities:                Universal Open-World
+Semantic Stability Grade:              EXCELLENT SEMANTIC ALIGNMENT & STABILITY
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   16
+Total Occlusion Episodes:      27
+Successful Memory Recoveries:  19
+MEMORY RECOVERY RATE:          70.37%
+Mean Dead-Reckoning Error:     136.74 px
+Max Occlusion Gap Survived:    40 frames
+OSNet Re-ID Similarity:        0.7276
+Mean 3D Depth Pred Error (Z):  0.3506
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 82.81%
+Physical Violation Rate:               192.00 violations/min
+Kinematic Trajectory Accuracy:        72.08%
+Attribute & Morphological Stability:  60.05%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

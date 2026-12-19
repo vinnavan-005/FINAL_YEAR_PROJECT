@@ -1,0 +1,22 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+19,4,6,car,4,22.44x20.9 (469px),31.13x22.73 (707px),66.29,AR 1.07 (Spherical / Regular),AR 1.37 (Horizontal Oblong),78.1,White,Grey,False,57.76,True
+56,3,8,car,12,41.5x29.2 (1212px),53.41x29.62 (1582px),76.59,AR 1.42 (Horizontal Oblong),AR 1.80 (Horizontal Oblong),78.89,Grey,Grey,True,82.19,False
+59,2,9,car,9,27.81x22.38 (622px),53.0x29.33 (1554px),40.05,AR 1.24 (Spherical / Regular),AR 1.81 (Horizontal Oblong),68.51,Grey,Grey,True,63.42,False
+62,3,10,car,1,53.47x30.1 (1609px),53.1x29.36 (1559px),96.88,AR 1.78 (Horizontal Oblong),AR 1.81 (Horizontal Oblong),98.34,Yellow,Grey,False,78.09,True
+65,2,11,car,1,54.17x29.36 (1590px),56.26x30.73 (1729px),92.0,AR 1.85 (Horizontal Oblong),AR 1.83 (Horizontal Oblong),98.92,Yellow,Grey,False,76.37,True
+67,3,12,car,2,54.27x29.44 (1598px),53.05x30.97 (1643px),97.25,AR 1.84 (Horizontal Oblong),AR 1.71 (Horizontal Oblong),92.93,Yellow,Grey,False,76.07,True
+69,2,13,car,1,56.99x30.66 (1747px),55.3x31.5 (1742px),99.7,AR 1.86 (Horizontal Oblong),AR 1.76 (Horizontal Oblong),94.62,Yellow,Grey,False,77.73,True
+73,2,14,car,1,57.03x31.46 (1795px),47.43x32.18 (1527px),85.07,AR 1.81 (Horizontal Oblong),AR 1.47 (Horizontal Oblong),81.22,Yellow,Grey,False,66.52,True
+88,7,15,bicycle,3,868.44x393.1 (341382px),857.25x395.82 (339322px),99.4,AR 2.21 (Horizontal Oblong),AR 2.17 (Horizontal Oblong),98.19,Green,Green,True,99.04,False
+103,3,17,car,33,54.67x31.09 (1700px),36.67x27.06 (992px),58.37,AR 1.76 (Horizontal Oblong),AR 1.36 (Horizontal Oblong),77.27,Yellow,Grey,False,54.26,True
+110,4,18,car,88,31.16x22.75 (709px),25.61x15.4 (395px),55.65,AR 1.37 (Horizontal Oblong),AR 1.66 (Horizontal Oblong),82.53,Grey,Grey,True,75.27,False
+110,5,19,can,74,18.91x31.05 (587px),22.14x24.44 (541px),92.17,AR 0.61 (Vertical Oblong),AR 0.91 (Spherical / Regular),67.03,Orange,Green,False,63.68,True
+113,7,21,bicycle,6,802.79x412.64 (331263px),320.95x399.73 (128296px),38.73,AR 1.95 (Horizontal Oblong),AR 0.80 (Spherical / Regular),41.03,Green,Green,True,51.9,True
+119,20,23,can,4,19.92x24.2 (482px),16.7x22.58 (377px),78.23,AR 0.82 (Spherical / Regular),AR 0.74 (Vertical Oblong),90.24,Orange,Green,False,67.39,True
+121,5,24,can,8,21.46x24.29 (521px),17.21x23.28 (401px),76.87,AR 0.88 (Spherical / Regular),AR 0.74 (Vertical Oblong),84.09,Orange,Green,False,64.38,True
+125,1,25,person,8,201.19x455.87 (91716px),207.01x472.04 (97714px),93.86,AR 0.44 (Vertical Oblong),AR 0.44 (Vertical Oblong),100.0,Black,Black,True,97.54,False
+127,5,26,can,1,16.44x24.26 (399px),17.7x22.75 (403px),99.06,AR 0.68 (Vertical Oblong),AR 0.78 (Vertical Oblong),87.18,Orange,Green,False,74.5,True
+135,4,27,car,20,26.65x15.23 (406px),25.03x19.89 (498px),81.56,AR 1.75 (Horizontal Oblong),AR 1.26 (Horizontal Oblong),72.0,Brown,Grey,False,61.42,True
+202,22,28,car,23,20.57x16.86 (347px),24.25x23.0 (558px),62.18,AR 1.22 (Spherical / Regular),AR 1.05 (Spherical / Regular),86.07,Grey,Grey,True,79.3,False
+211,7,29,bicycle,82,228.0x332.6 (75833px),182.11x298.7 (54397px),71.73,AR 0.69 (Vertical Oblong),AR 0.61 (Vertical Oblong),88.41,Green,Orange,False,64.06,True
+232,4,30,car,61,28.77x29.26 (842px),25.87x16.92 (438px),52.0,AR 0.98 (Spherical / Regular),AR 1.53 (Horizontal Oblong),64.05,Black,Grey,False,46.42,True

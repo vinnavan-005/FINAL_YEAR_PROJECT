@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  cogvideo_a_man_is_playing_basketball.mp4
+Total Frames:                161 (10.06 sec @ 16.0 fps)
+Frames with Detections:      160
+Unique Tracked Objects:      7
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  9
+Reappearance Events:         6
+  - Successful Re-IDs:       6
+  - Identity Switches:       0
+Permanent Losses (Vanished): 3
+Attribute Morphing Events:   4
+TOTAL PHYSICAL VIOLATIONS:   7
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.38%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        81.16%
+Bounding Box IoU Smoothness:          91.85%
+Mean Spatial Jitter:                  5.70 px/frame
+Mean Detection Confidence:            72.80% (±26.30%)
+Track Lifespan Coverage Ratio:        78.44%
+Track Fragmentations:                 6
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       88.89%
+Verified True Physical Occlusions:    8
+Phantom Generative Vanishings:        1
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     2
+  - Verified 3D Scene Occlusions:     3
+  - In-Front False Positives Rejected:1
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        54.29%
+Target Semantic Grounding:             54.29%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                ball
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   7
+Total Occlusion Episodes:      12
+Successful Memory Recoveries:  6
+MEMORY RECOVERY RATE:          50.00%
+Mean Dead-Reckoning Error:     138.22 px
+Max Occlusion Gap Survived:    30 frames
+OSNet Re-ID Similarity:        0.7652
+Mean 3D Depth Pred Error (Z):  0.4085
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 90.39%
+Physical Violation Rate:               41.75 violations/min
+Kinematic Trajectory Accuracy:        82.30%
+Attribute & Morphological Stability:  69.66%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

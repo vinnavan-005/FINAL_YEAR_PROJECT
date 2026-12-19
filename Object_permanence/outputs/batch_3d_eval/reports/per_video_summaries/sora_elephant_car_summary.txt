@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_elephant_car.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      3
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  0
+Reappearance Events:         0
+  - Successful Re-IDs:       0
+  - Identity Switches:       0
+Permanent Losses (Vanished): 0
+Attribute Morphing Events:   0
+TOTAL PHYSICAL VIOLATIONS:   0
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        88.44%
+Bounding Box IoU Smoothness:          99.57%
+Mean Spatial Jitter:                  0.41 px/frame
+Mean Detection Confidence:            67.79% (±28.04%)
+Track Lifespan Coverage Ratio:        99.55%
+Track Fragmentations:                 1
+Model Performance Grade:              EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       100.00%
+Verified True Physical Occlusions:    0
+Phantom Generative Vanishings:        0
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           NO DISAPPEARANCES (CONTINUOUS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     0
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:0
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        100.00%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                elephant, car
+Semantic Stability Grade:              EXCELLENT SEMANTIC ALIGNMENT & STABILITY
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   3
+Total Occlusion Episodes:      1
+Successful Memory Recoveries:  1
+MEMORY RECOVERY RATE:          100.00%
+Mean Dead-Reckoning Error:     0.34 px
+Max Occlusion Gap Survived:    2 frames
+OSNet Re-ID Similarity:        0.9859
+Mean 3D Depth Pred Error (Z):  0.0029
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 99.86%
+Physical Violation Rate:               0.00 violations/min
+Kinematic Trajectory Accuracy:        99.93%
+Attribute & Morphological Stability:  99.35%
+Physical Commonsense Verdict:         HIGH PHYSICAL ACCURACY (COMPLIANT)
+==================================================

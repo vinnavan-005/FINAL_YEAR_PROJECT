@@ -1,0 +1,92 @@
+{
+  "video_file": "hunyuanvideo_a_kangaroo_is_on_the_left_of_a_b.mp4",
+  "total_frames": 129,
+  "duration_sec": 5.38,
+  "fps": 24.0,
+  "frames_with_detections": 83,
+  "tracked_objects_count": 1,
+  "disappearance_events_count": 0,
+  "reappearance_events_count": 0,
+  "successful_reidentifications": 0,
+  "identity_switches": 0,
+  "lost_without_recovery": 0,
+  "morphing_events_count": 0,
+  "total_physical_violations": 0,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 87.23,
+    "confidence_std_dev_pct": 17.46,
+    "bbox_iou_smoothness_pct": 96.32,
+    "bbox_spatial_jitter_px": 6.67,
+    "track_lifespan_coverage_pct": 100.0,
+    "track_fragmentations": 0,
+    "model_tracking_accuracy_pct": 94.24,
+    "model_performance_grade": "EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 0,
+    "verified_true_occlusions": 0,
+    "phantom_disappearances": 0,
+    "detector_dropouts": 0,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 0,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 100.0,
+    "occlusion_veracity_verdict": "NO DISAPPEARANCES (CONTINUOUS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 84.34,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 84.34,
+    "mean_class_entropy": 0.805,
+    "transient_label_flickers_count": 13,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "kangaroo",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 84.34,
+        "composite_sai_pct": 84.34,
+        "entropy": 0.805,
+        "total_frames": 83,
+        "flicker_frames": 13,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)",
+    "target_prompt_entities": [
+      "kangaroo"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 64.34,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 100.0,
+    "attribute_stability_pct": 100.0,
+    "physical_world_model_accuracy_pct": 100.0,
+    "occlusion_veracity_ratio_pct": 100.0,
+    "semantic_alignment_index_pct": 84.34,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 84.34,
+    "mean_class_entropy": 0.805,
+    "transient_label_flickers": 13,
+    "physical_violation_rate_per_min": 0.0,
+    "physical_commonsense_verdict": "HIGH PHYSICAL ACCURACY (COMPLIANT)",
+    "occlusion_veracity_verdict": "NO DISAPPEARANCES (CONTINUOUS)",
+    "semantic_stability_grade": "MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 1,
+    "successful_memory_recoveries": 0,
+    "memory_recovery_rate_pct": 0.0,
+    "mean_trajectory_prediction_error_px": 0.0,
+    "max_occlusion_gap_survived_frames": 0,
+    "mean_attribute_stability_pct": 100.0,
+    "persistent_entities_count": 1,
+    "morphing_events_count": 0,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": null,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": null
+  }
+}

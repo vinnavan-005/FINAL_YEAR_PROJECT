@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+99,2,4,ball,43,113.24x218.6 (24753px),151.93x146.77 (22298px),90.08,AR 0.52 (Vertical Oblong),AR 1.04 (Spherical / Regular),50.0,Orange,Red,False,56.03,True
+106,2,5,ball,4,151.94x146.73 (22294px),152.0x147.46 (22414px),99.46,AR 1.04 (Spherical / Regular),AR 1.03 (Spherical / Regular),99.04,Red,Red,True,99.4,False
+121,2,6,ball,12,151.93x147.58 (22423px),152.19x146.11 (22237px),99.17,AR 1.03 (Spherical / Regular),AR 1.04 (Spherical / Regular),99.04,Red,Red,True,99.28,False

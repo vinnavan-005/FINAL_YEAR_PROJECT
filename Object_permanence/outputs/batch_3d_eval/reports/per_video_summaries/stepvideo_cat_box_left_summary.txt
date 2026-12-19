@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  stepvideo_cat_box_left.mp4
+Total Frames:                204 (8.16 sec @ 25.0 fps)
+Frames with Detections:      203
+Unique Tracked Objects:      3
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  1
+Reappearance Events:         1
+  - Successful Re-IDs:       1
+  - Identity Switches:       0
+Permanent Losses (Vanished): 0
+Attribute Morphing Events:   0
+TOTAL PHYSICAL VIOLATIONS:   0
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.51%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        85.91%
+Bounding Box IoU Smoothness:          98.96%
+Mean Spatial Jitter:                  1.29 px/frame
+Mean Detection Confidence:            65.43% (±13.47%)
+Track Lifespan Coverage Ratio:        94.58%
+Track Fragmentations:                 1
+Model Performance Grade:              EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       100.00%
+Verified True Physical Occlusions:    1
+Phantom Generative Vanishings:        0
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     1
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:0
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        96.64%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              96.64%
+Mean Class Entropy H(C):               0.176
+Transient Label Hallucinations:        15 frames
+Target Prompt Entities:                cat, box
+Semantic Stability Grade:              MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   3
+Total Occlusion Episodes:      1
+Successful Memory Recoveries:  1
+MEMORY RECOVERY RATE:          100.00%
+Mean Dead-Reckoning Error:     32.24 px
+Max Occlusion Gap Survived:    33 frames
+OSNet Re-ID Similarity:        0.8770
+Mean 3D Depth Pred Error (Z):  0.1904
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 96.73%
+Physical Violation Rate:               0.00 violations/min
+Kinematic Trajectory Accuracy:        94.30%
+Attribute & Morphological Stability:  89.34%
+Physical Commonsense Verdict:         HIGH PHYSICAL ACCURACY (COMPLIANT)
+==================================================

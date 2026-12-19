@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+56,2,3,car,2,0.34,0.0029,0.0061,0.9859,MEMORY_RECOVERY_SUCCESS,Grey,Grey,True,99.74,98.64

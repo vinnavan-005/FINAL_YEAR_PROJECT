@@ -1,0 +1,172 @@
+{
+  "video_file": "gemini_bike.mp4",
+  "total_frames": 240,
+  "duration_sec": 10.0,
+  "fps": 24.0,
+  "frames_with_detections": 239,
+  "tracked_objects_count": 9,
+  "disappearance_events_count": 17,
+  "reappearance_events_count": 16,
+  "successful_reidentifications": 15,
+  "identity_switches": 1,
+  "lost_without_recovery": 1,
+  "morphing_events_count": 15,
+  "total_physical_violations": 17,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 64.44,
+    "confidence_std_dev_pct": 25.44,
+    "bbox_iou_smoothness_pct": 81.92,
+    "bbox_spatial_jitter_px": 3.9,
+    "track_lifespan_coverage_pct": 70.59,
+    "track_fragmentations": 21,
+    "model_tracking_accuracy_pct": 72.4,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 17,
+    "verified_true_occlusions": 6,
+    "phantom_disappearances": 9,
+    "detector_dropouts": 2,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 5,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 7,
+    "occlusion_veracity_ratio_pct": 35.29,
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 28.89,
+    "semantic_target_grounding_pct": 28.89,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers_count": 0,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "person",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 231,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "2": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 62,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "3": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 162,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "4": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 66,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "5": {
+        "dominant_class": "can",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 146,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "7": {
+        "dominant_class": "bicycle",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 73,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "16": {
+        "dominant_class": "can",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 3,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "20": {
+        "dominant_class": "can",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 6,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "22": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 104,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      }
+    },
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)",
+    "target_prompt_entities": [
+      "bike"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.58,
+    "identity_consistency_pct": 88.89,
+    "object_permanence_score_pct": 93.75,
+    "kinematic_trajectory_accuracy_pct": 82.48,
+    "attribute_stability_pct": 70.35,
+    "physical_world_model_accuracy_pct": 85.6,
+    "occlusion_veracity_ratio_pct": 35.29,
+    "semantic_alignment_index_pct": 28.89,
+    "semantic_target_grounding_pct": 28.89,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers": 0,
+    "physical_violation_rate_per_min": 102.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)",
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 27,
+    "successful_memory_recoveries": 21,
+    "memory_recovery_rate_pct": 77.78,
+    "mean_trajectory_prediction_error_px": 128.67,
+    "max_occlusion_gap_survived_frames": 88,
+    "mean_attribute_stability_pct": 70.35,
+    "persistent_entities_count": 9,
+    "morphing_events_count": 15,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.9004,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.1678
+  }
+}

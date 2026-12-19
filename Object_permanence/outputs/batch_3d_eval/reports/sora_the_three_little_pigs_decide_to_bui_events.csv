@@ -1,0 +1,4 @@
+event_id,object_class,original_track_id,last_visible_frame,first_reappeared_frame,missing_duration,new_track_id,event_type,reidentified,confidence_score,spatial_distance_norm
+1,animal,2,78,82,3,2,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+2,kangaroo,1,140,144,3,5,IDENTITY_SWITCH,False,0.968,0.0321
+3,animal,2,84,90,5,4,IDENTITY_SWITCH,False,0.985,0.0154

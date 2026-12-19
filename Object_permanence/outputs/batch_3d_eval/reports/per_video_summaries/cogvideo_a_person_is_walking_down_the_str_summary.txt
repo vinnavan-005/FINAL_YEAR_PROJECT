@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  cogvideo_a_person_is_walking_down_the_str.mp4
+Total Frames:                161 (10.06 sec @ 16.0 fps)
+Frames with Detections:      160
+Unique Tracked Objects:      11
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  14
+Reappearance Events:         13
+  - Successful Re-IDs:       13
+  - Identity Switches:       0
+Permanent Losses (Vanished): 1
+Attribute Morphing Events:   6
+TOTAL PHYSICAL VIOLATIONS:   7
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.38%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        77.78%
+Bounding Box IoU Smoothness:          94.71%
+Mean Spatial Jitter:                  2.58 px/frame
+Mean Detection Confidence:            59.46% (±23.63%)
+Track Lifespan Coverage Ratio:        79.41%
+Track Fragmentations:                 16
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       35.71%
+Verified True Physical Occlusions:    5
+Phantom Generative Vanishings:        4
+Transient Detector Dropouts:          5
+Veracity Diagnosis Verdict:           LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     4
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:2
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        56.28%
+Target Semantic Grounding:             56.36%
+Temporal Class Stability:              99.57%
+Mean Class Entropy H(C):               0.025
+Transient Label Hallucinations:        1 frames
+Target Prompt Entities:                person
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   11
+Total Occlusion Episodes:      20
+Successful Memory Recoveries:  16
+MEMORY RECOVERY RATE:          80.00%
+Mean Dead-Reckoning Error:     239.27 px
+Max Occlusion Gap Survived:    47 frames
+OSNet Re-ID Similarity:        0.7864
+Mean 3D Depth Pred Error (Z):  0.0854
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 88.52%
+Physical Violation Rate:               41.75 violations/min
+Kinematic Trajectory Accuracy:        69.36%
+Attribute & Morphological Stability:  73.22%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+119,2,3,dog,20,613.83x359.82 (220867px),921.66x632.82 (583242px),37.87,AR 1.71 (Horizontal Oblong),AR 1.46 (Horizontal Oblong),85.38,Red,Red,True,69.3,False
+131,2,5,dog,7,929.69x591.42 (549836px),440.17x440.96 (194097px),35.3,AR 1.57 (Horizontal Oblong),AR 1.00 (Spherical / Regular),63.69,Red,Red,True,59.6,False
+133,4,6,chair,3,244.61x641.93 (157022px),246.42x643.24 (158506px),99.06,AR 0.38 (Vertical Oblong),AR 0.38 (Vertical Oblong),100.0,Red,Orange,False,79.62,True

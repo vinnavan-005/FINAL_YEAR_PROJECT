@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_the_violet_flower_glowed_mysterious.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      4
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  4
+Reappearance Events:         2
+  - Successful Re-IDs:       2
+  - Identity Switches:       0
+Permanent Losses (Vanished): 2
+Attribute Morphing Events:   1
+TOTAL PHYSICAL VIOLATIONS:   3
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        77.15%
+Bounding Box IoU Smoothness:          95.38%
+Mean Spatial Jitter:                  1.25 px/frame
+Mean Detection Confidence:            50.48% (±10.86%)
+Track Lifespan Coverage Ratio:        86.97%
+Track Fragmentations:                 2
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       50.00%
+Verified True Physical Occlusions:    2
+Phantom Generative Vanishings:        1
+Transient Detector Dropouts:          1
+Veracity Diagnosis Verdict:           MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     1
+  - Verified 3D Scene Occlusions:     1
+  - In-Front False Positives Rejected:1
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        20.00%
+Target Semantic Grounding:             20.00%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                flower
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   4
+Total Occlusion Episodes:      5
+Successful Memory Recoveries:  2
+MEMORY RECOVERY RATE:          40.00%
+Mean Dead-Reckoning Error:     86.96 px
+Max Occlusion Gap Survived:    57 frames
+OSNet Re-ID Similarity:        0.7182
+Mean 3D Depth Pred Error (Z):  0.3588
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 92.30%
+Physical Violation Rate:               36.00 violations/min
+Kinematic Trajectory Accuracy:        82.25%
+Attribute & Morphological Stability:  79.27%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  gemini_motorcycle.mp4
+Total Frames:                240 (10.0 sec @ 24.0 fps)
+Frames with Detections:      237
+Unique Tracked Objects:      14
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  17
+Reappearance Events:         13
+  - Successful Re-IDs:       11
+  - Identity Switches:       2
+Permanent Losses (Vanished): 4
+Attribute Morphing Events:   8
+TOTAL PHYSICAL VIOLATIONS:   14
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       98.75%
+Identity Consistency:        85.71%
+OBJECT PERMANENCE SCORE:     84.62%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        83.17%
+Bounding Box IoU Smoothness:          86.90%
+Mean Spatial Jitter:                  5.55 px/frame
+Mean Detection Confidence:            72.97% (±22.83%)
+Track Lifespan Coverage Ratio:        90.71%
+Track Fragmentations:                 11
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       70.59%
+Verified True Physical Occlusions:    12
+Phantom Generative Vanishings:        4
+Transient Detector Dropouts:          1
+Veracity Diagnosis Verdict:           MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     4
+  - Verified 3D Scene Occlusions:     1
+  - In-Front False Positives Rejected:4
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        25.71%
+Target Semantic Grounding:             25.71%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                motorcycle
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   14
+Total Occlusion Episodes:      21
+Successful Memory Recoveries:  11
+MEMORY RECOVERY RATE:          52.38%
+Mean Dead-Reckoning Error:     259.52 px
+Max Occlusion Gap Survived:    19 frames
+OSNet Re-ID Similarity:        0.7920
+Mean 3D Depth Pred Error (Z):  0.1813
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 74.90%
+Physical Violation Rate:               84.00 violations/min
+Kinematic Trajectory Accuracy:        64.66%
+Attribute & Morphological Stability:  54.60%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

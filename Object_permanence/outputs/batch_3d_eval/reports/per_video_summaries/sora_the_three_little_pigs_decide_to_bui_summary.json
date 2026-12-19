@@ -1,0 +1,120 @@
+{
+  "video_file": "sora_the_three_little_pigs_decide_to_bui.mp4",
+  "total_frames": 150,
+  "duration_sec": 5.0,
+  "fps": 30.0,
+  "frames_with_detections": 149,
+  "tracked_objects_count": 4,
+  "disappearance_events_count": 3,
+  "reappearance_events_count": 3,
+  "successful_reidentifications": 1,
+  "identity_switches": 2,
+  "lost_without_recovery": 0,
+  "morphing_events_count": 0,
+  "total_physical_violations": 2,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 57.55,
+    "confidence_std_dev_pct": 9.68,
+    "bbox_iou_smoothness_pct": 95.96,
+    "bbox_spatial_jitter_px": 2.22,
+    "track_lifespan_coverage_pct": 99.1,
+    "track_fragmentations": 1,
+    "model_tracking_accuracy_pct": 83.46,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 3,
+    "verified_true_occlusions": 0,
+    "phantom_disappearances": 2,
+    "detector_dropouts": 1,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 0,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 0.0,
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 75.58,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 75.58,
+    "mean_class_entropy": 0.774,
+    "transient_label_flickers_count": 63,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "dog",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 72.66,
+        "composite_sai_pct": 72.66,
+        "entropy": 1.262,
+        "total_frames": 139,
+        "flicker_frames": 38,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "animal",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 72.5,
+        "composite_sai_pct": 72.5,
+        "entropy": 0.849,
+        "total_frames": 80,
+        "flicker_frames": 22,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "4": {
+        "dominant_class": "animal",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 61,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "5": {
+        "dominant_class": "kangaroo",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 57.14,
+        "composite_sai_pct": 57.14,
+        "entropy": 0.985,
+        "total_frames": 7,
+        "flicker_frames": 3,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)",
+    "target_prompt_entities": []
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.33,
+    "identity_consistency_pct": 50.0,
+    "object_permanence_score_pct": 33.33,
+    "kinematic_trajectory_accuracy_pct": 97.75,
+    "attribute_stability_pct": 94.67,
+    "physical_world_model_accuracy_pct": 62.65,
+    "occlusion_veracity_ratio_pct": 0.0,
+    "semantic_alignment_index_pct": 75.58,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 75.58,
+    "mean_class_entropy": 0.774,
+    "transient_label_flickers": 63,
+    "physical_violation_rate_per_min": 24.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)",
+    "semantic_stability_grade": "MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 3,
+    "successful_memory_recoveries": 1,
+    "memory_recovery_rate_pct": 33.33,
+    "mean_trajectory_prediction_error_px": 11.02,
+    "max_occlusion_gap_survived_frames": 3,
+    "mean_attribute_stability_pct": 94.67,
+    "persistent_entities_count": 4,
+    "morphing_events_count": 0,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.9585,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.0144
+  }
+}

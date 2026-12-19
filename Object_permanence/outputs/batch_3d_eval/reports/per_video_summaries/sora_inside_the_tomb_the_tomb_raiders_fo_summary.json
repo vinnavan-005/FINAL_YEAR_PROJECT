@@ -1,0 +1,140 @@
+{
+  "video_file": "sora_inside_the_tomb_the_tomb_raiders_fo.mp4",
+  "total_frames": 150,
+  "duration_sec": 5.0,
+  "fps": 30.0,
+  "frames_with_detections": 149,
+  "tracked_objects_count": 6,
+  "disappearance_events_count": 6,
+  "reappearance_events_count": 3,
+  "successful_reidentifications": 3,
+  "identity_switches": 0,
+  "lost_without_recovery": 3,
+  "morphing_events_count": 4,
+  "total_physical_violations": 7,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 65.16,
+    "confidence_std_dev_pct": 23.78,
+    "bbox_iou_smoothness_pct": 92.51,
+    "bbox_spatial_jitter_px": 5.8,
+    "track_lifespan_coverage_pct": 87.86,
+    "track_fragmentations": 4,
+    "model_tracking_accuracy_pct": 81.54,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 6,
+    "verified_true_occlusions": 5,
+    "phantom_disappearances": 1,
+    "detector_dropouts": 0,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 2,
+    "verified_3d_scene_occlusions": 2,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 83.33,
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers_count": 0,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 83,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "3": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 65,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "5": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 110,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "6": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 3,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "9": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 31,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY",
+    "target_prompt_entities": []
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.33,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 68.86,
+    "attribute_stability_pct": 54.24,
+    "physical_world_model_accuracy_pct": 84.62,
+    "occlusion_veracity_ratio_pct": 83.33,
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers": 0,
+    "physical_violation_rate_per_min": 84.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)",
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 8,
+    "successful_memory_recoveries": 4,
+    "memory_recovery_rate_pct": 50.0,
+    "mean_trajectory_prediction_error_px": 152.51,
+    "max_occlusion_gap_survived_frames": 65,
+    "mean_attribute_stability_pct": 54.24,
+    "persistent_entities_count": 6,
+    "morphing_events_count": 4,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.7518,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.2183
+  }
+}

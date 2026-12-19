@@ -1,0 +1,6 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+77,9,10,balloon,61,132.16,0.2579,0.3157,0.8146,MEMORY_RECOVERY_SUCCESS,Orange,Yellow,True,33.11,25.1
+209,42,49,car,2,1.32,0.0008,0.0135,0.973,MEMORY_RECOVERY_SUCCESS,Black,Black,True,97.89,98.52
+225,38,51,car,6,0.58,0.0044,0.0163,0.9628,MEMORY_RECOVERY_SUCCESS,Grey,Grey,True,98.67,98.5
+230,50,52,person,2,3.65,0.0001,0.023,0.9482,MEMORY_RECOVERY_SUCCESS,Black,Black,True,97.63,93.62
+239,37,53,bus,2,0.75,0.0005,0.0207,0.9759,MEMORY_RECOVERY_SUCCESS,Grey,Grey,True,93.31,91.97

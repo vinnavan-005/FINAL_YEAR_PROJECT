@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+94,1,2,ball,53,87.0x90.81 (7900px),89.43x89.87 (8038px),98.29,AR 0.96 (Spherical / Regular),AR 1.00 (Spherical / Regular),96.0,Purple,Blue,False,77.72,True

@@ -1,0 +1,20 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+11,4,5,bus,2,29.87x26.81 (801px),28.84x26.81 (773px),96.53,AR 1.11 (Spherical / Regular),AR 1.08 (Spherical / Regular),97.3,Orange,Orange,True,97.53,False
+24,2,7,person,10,13.87x58.49 (811px),17.39x39.51 (687px),84.68,AR 0.24 (Vertical Oblong),AR 0.44 (Vertical Oblong),54.55,Orange,Black,False,55.69,True
+26,4,8,bus,12,28.8x26.75 (770px),26.7x27.35 (730px),94.82,AR 1.08 (Spherical / Regular),AR 0.98 (Spherical / Regular),90.74,Orange,Orange,True,94.22,False
+34,3,10,desk,3,158.17x145.32 (22984px),153.66x143.15 (21996px),95.7,AR 1.09 (Spherical / Regular),AR 1.07 (Spherical / Regular),98.17,Orange,Orange,True,97.55,False
+39,9,11,person,5,15.14x54.65 (828px),17.81x61.28 (1091px),75.84,AR 0.28 (Vertical Oblong),AR 0.29 (Vertical Oblong),96.55,Orange,Orange,True,88.96,False
+50,2,13,person,2,17.17x38.38 (659px),541.97x480.0 (260147px),0.25,AR 0.45 (Vertical Oblong),AR 1.13 (Spherical / Regular),39.82,Black,Black,True,36.03,True
+56,6,16,person,2,28.79x82.52 (2376px),36.88x82.71 (3050px),77.9,AR 0.35 (Vertical Oblong),AR 0.45 (Vertical Oblong),77.78,Black,Orange,False,62.27,True
+67,9,17,person,13,27.52x54.91 (1511px),22.61x95.0 (2148px),70.35,AR 0.50 (Vertical Oblong),AR 0.24 (Vertical Oblong),48.0,Orange,Orange,True,67.34,False
+82,12,20,person,33,22.17x64.66 (1434px),17.05x50.29 (858px),59.82,AR 0.34 (Vertical Oblong),AR 0.34 (Vertical Oblong),100.0,Orange,Orange,True,83.93,False
+83,3,21,desk,29,157.9x146.53 (23137px),112.82x183.76 (20732px),89.61,AR 1.08 (Spherical / Regular),AR 0.61 (Vertical Oblong),56.48,Black,Orange,False,58.44,True
+86,6,22,person,15,21.63x78.93 (1708px),18.55x23.15 (429px),25.15,AR 0.27 (Vertical Oblong),AR 0.80 (Spherical / Regular),33.75,Orange,Orange,True,43.56,True
+91,12,25,person,4,19.81x56.8 (1125px),42.15x40.78 (1719px),65.45,AR 0.35 (Vertical Oblong),AR 1.03 (Spherical / Regular),33.98,Orange,Orange,True,59.77,True
+94,23,26,cup,5,199.28x32.42 (6461px),52.68x82.98 (4372px),67.66,AR 6.15 (Horizontal Oblong),AR 0.63 (Vertical Oblong),10.24,Orange,Orange,True,51.16,True
+94,18,27,person,8,21.03x55.52 (1167px),100.51x194.03 (19502px),5.99,AR 0.38 (Vertical Oblong),AR 0.52 (Vertical Oblong),73.08,Orange,Black,False,31.63,True
+94,1,28,person,40,184.07x249.25 (45879px),156.88x387.57 (60805px),75.45,AR 0.74 (Vertical Oblong),AR 0.40 (Vertical Oblong),54.05,Orange,Black,False,51.8,True
+101,12,32,person,5,42.98x38.03 (1635px),59.3x210.77 (12499px),13.08,AR 1.13 (Spherical / Regular),AR 0.28 (Vertical Oblong),24.78,Cyan,Black,False,15.14,True
+113,6,33,person,15,24.76x33.28 (824px),69.12x163.19 (11280px),7.31,AR 0.74 (Vertical Oblong),AR 0.42 (Vertical Oblong),56.76,Black,Black,True,45.63,False
+116,19,34,handbag,34,54.53x64.76 (3531px),30.97x55.17 (1708px),48.38,AR 0.84 (Spherical / Regular),AR 0.56 (Vertical Oblong),66.67,Black,Cyan,False,46.02,True
+137,6,35,person,19,65.07x168.79 (10983px),45.18x67.33 (3042px),27.69,AR 0.39 (Vertical Oblong),AR 0.67 (Vertical Oblong),58.21,Black,Black,True,54.36,False

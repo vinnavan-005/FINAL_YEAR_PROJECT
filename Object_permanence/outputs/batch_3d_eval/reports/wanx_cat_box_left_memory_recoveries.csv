@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+44,2,3,box,12,5.09,0.0218,0.0135,0.9815,MEMORY_RECOVERY_SUCCESS,Orange,Orange,True,99.13,98.48

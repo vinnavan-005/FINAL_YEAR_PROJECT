@@ -1,0 +1,92 @@
+{
+  "video_file": "sora_car_mountain_road.mp4",
+  "total_frames": 150,
+  "duration_sec": 5.0,
+  "fps": 30.0,
+  "frames_with_detections": 123,
+  "tracked_objects_count": 1,
+  "disappearance_events_count": 2,
+  "reappearance_events_count": 2,
+  "successful_reidentifications": 2,
+  "identity_switches": 0,
+  "lost_without_recovery": 0,
+  "morphing_events_count": 0,
+  "total_physical_violations": 0,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 41.68,
+    "confidence_std_dev_pct": 10.19,
+    "bbox_iou_smoothness_pct": 98.29,
+    "bbox_spatial_jitter_px": 1.17,
+    "track_lifespan_coverage_pct": 93.18,
+    "track_fragmentations": 2,
+    "model_tracking_accuracy_pct": 76.94,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 2,
+    "verified_true_occlusions": 0,
+    "phantom_disappearances": 1,
+    "detector_dropouts": 1,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 0,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 0.0,
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers_count": 0,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 123,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY",
+    "target_prompt_entities": [
+      "car"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 82.0,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 98.66,
+    "attribute_stability_pct": 95.26,
+    "physical_world_model_accuracy_pct": 98.78,
+    "occlusion_veracity_ratio_pct": 0.0,
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers": 0,
+    "physical_violation_rate_per_min": 0.0,
+    "physical_commonsense_verdict": "HIGH PHYSICAL ACCURACY (COMPLIANT)",
+    "occlusion_veracity_verdict": "LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)",
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 2,
+    "successful_memory_recoveries": 2,
+    "memory_recovery_rate_pct": 100.0,
+    "mean_trajectory_prediction_error_px": 6.56,
+    "max_occlusion_gap_survived_frames": 6,
+    "mean_attribute_stability_pct": 95.26,
+    "persistent_entities_count": 1,
+    "morphing_events_count": 0,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.9335,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.0229
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "video_file": "gemini_traffic2.mp4",
+  "total_frames": 240,
+  "duration_sec": 10.0,
+  "fps": 24.0,
+  "frames_with_detections": 239,
+  "tracked_objects_count": 55,
+  "disappearance_events_count": 50,
+  "reappearance_events_count": 35,
+  "successful_reidentifications": 33,
+  "identity_switches": 2,
+  "lost_without_recovery": 15,
+  "morphing_events_count": 19,
+  "total_physical_violations": 36,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 50.72,
+    "confidence_std_dev_pct": 15.44,
+    "bbox_iou_smoothness_pct": 95.63,
+    "bbox_spatial_jitter_px": 2.59,
+    "track_lifespan_coverage_pct": 91.86,
+    "track_fragmentations": 38,
+    "model_tracking_accuracy_pct": 78.78,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 50,
+    "verified_true_occlusions": 45,
+    "phantom_disappearances": 4,
+    "detector_dropouts": 1,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 38,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 3,
+    "occlusion_veracity_ratio_pct": 90.0,
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 98.52,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 98.52,
+    "mean_class_entropy": 0.051,
+    "transient_label_flickers_count": 84,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 82.72,
+        "composite_sai_pct": 82.72,
+        "entropy": 0.664,
+        "total_frames": 162,
+        "flicker_frames": 28,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 137,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "3": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "4": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 170,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "5": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 176,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "6": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "7": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "8": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 83.81,
+        "composite_sai_pct": 83.81,
+        "entropy": 0.639,
+        "total_frames": 105,
+        "flicker_frames": 17,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "9": {
+        "dominant_class": "truck",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 65.96,
+        "composite_sai_pct": 65.96,
+        "entropy": 0.925,
+        "total_frames": 47,
+        "flicker_frames": 16,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "10": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "11": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "12": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 99,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "13": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 121,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "14": {
+        "dominant_class": "chair",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 66,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "15": {
+        "dominant_class": "chair",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 129,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "16": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "18": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 9,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "21": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 56,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "22": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 159,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "23": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 86.06,
+        "composite_sai_pct": 86.06,
+        "entropy": 0.583,
+        "total_frames": 165,
+        "flicker_frames": 23,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "45": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 60,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "46": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 44,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "47": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 63,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "48": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 50,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "49": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 56,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "53": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "54": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "55": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "56": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "57": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "59": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "60": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "61": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "62": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "63": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "64": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "65": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 29,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "66": {
+        "dominant_class": "bus",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 32,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "67": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "68": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 36,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "69": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 16,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "70": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 35,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "71": {
+        "dominant_class": "chair",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 11,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "73": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 33,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "80": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "81": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "82": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "83": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "84": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "85": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "86": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 23,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "87": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 18,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "88": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 20,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "89": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 19,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "91": {
+        "dominant_class": "car",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 3,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY",
+    "target_prompt_entities": []
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.58,
+    "identity_consistency_pct": 96.36,
+    "object_permanence_score_pct": 94.29,
+    "kinematic_trajectory_accuracy_pct": 71.77,
+    "attribute_stability_pct": 63.39,
+    "physical_world_model_accuracy_pct": 84.12,
+    "occlusion_veracity_ratio_pct": 90.0,
+    "semantic_alignment_index_pct": 98.52,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 98.52,
+    "mean_class_entropy": 0.051,
+    "transient_label_flickers": 84,
+    "physical_violation_rate_per_min": 216.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)",
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 59,
+    "successful_memory_recoveries": 38,
+    "memory_recovery_rate_pct": 64.41,
+    "mean_trajectory_prediction_error_px": 207.33,
+    "max_occlusion_gap_survived_frames": 90,
+    "mean_attribute_stability_pct": 63.39,
+    "persistent_entities_count": 55,
+    "morphing_events_count": 19,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.7476,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.2301
+  }
+}

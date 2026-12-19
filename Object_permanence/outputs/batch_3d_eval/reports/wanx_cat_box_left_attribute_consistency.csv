@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+44,2,3,box,12,419.35x639.09 (268005px),416.48x637.9 (265674px),99.13,AR 0.66 (Vertical Oblong),AR 0.65 (Vertical Oblong),98.48,Orange,Orange,True,99.04,False

@@ -1,0 +1,6 @@
+event_id,object_class,original_track_id,last_visible_frame,first_reappeared_frame,missing_duration,new_track_id,event_type,reidentified,confidence_score,spatial_distance_norm
+1,desk,4,11,53.0,41,4.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+2,chair,3,20,,221,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,
+3,dog,5,177,200.0,22,9.0,IDENTITY_SWITCH,False,0.708,0.2918
+4,chair,8,158,,83,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,
+5,dog,9,220,,21,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,

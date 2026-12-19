@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+99,4,5,balloon,16,247.25,0.9407,0.4469,0.6502,MEMORY_RECOVERY_SUCCESS,Purple,Blue,False,21.98,34.23
+124,4,6,balloon,22,51.08,0.0363,0.2759,0.7632,MEMORY_RECOVERY_SUCCESS,Blue,Blue,True,44.47,46.41
+138,4,7,toy,5,2.32,0.0072,0.0151,0.99,MEMORY_RECOVERY_SUCCESS,Blue,Blue,True,94.42,96.12

@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+34,1,3,bird,7,217.57x152.2 (33113px),123.16x183.84 (22641px),68.37,AR 1.43 (Horizontal Oblong),AR 0.67 (Vertical Oblong),46.85,Orange,Green,False,46.09,True
+80,2,5,desk,8,853.81x316.09 (269881px),853.7x321.95 (274850px),98.19,AR 2.70 (Horizontal Oblong),AR 2.65 (Horizontal Oblong),98.15,Orange,Orange,True,98.54,False
+104,2,6,desk,8,852.39x318.76 (271706px),853.98x296.8 (253461px),93.29,AR 2.67 (Horizontal Oblong),AR 2.88 (Horizontal Oblong),92.71,Orange,Orange,True,94.4,False

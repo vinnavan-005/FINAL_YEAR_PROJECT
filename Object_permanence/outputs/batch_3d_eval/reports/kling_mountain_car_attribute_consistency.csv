@@ -1,0 +1,5 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+39,1,3,chair,19,57.63x42.43 (2445px),32.08x33.78 (1084px),44.31,AR 1.36 (Horizontal Oblong),AR 0.95 (Spherical / Regular),69.85,Green,Blue,False,45.66,True
+52,1,4,chair,3,33.17x32.4 (1075px),34.06x32.65 (1112px),96.67,AR 1.02 (Spherical / Regular),AR 1.04 (Spherical / Regular),98.08,Blue,Blue,True,97.9,False
+101,1,5,chair,40,38.03x34.05 (1295px),46.48x36.37 (1691px),76.59,AR 1.12 (Spherical / Regular),AR 1.28 (Horizontal Oblong),87.5,Blue,Blue,True,85.64,False
+133,1,6,chair,2,64.18x59.7 (3832px),60.37x33.33 (2012px),52.52,AR 1.08 (Spherical / Regular),AR 1.81 (Horizontal Oblong),59.67,Blue,Blue,True,64.88,False

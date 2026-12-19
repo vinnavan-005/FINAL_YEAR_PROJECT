@@ -1,0 +1,190 @@
+{
+  "video_file": "sora_in_an_ancient_tomb_the_raiders_disc.mp4",
+  "total_frames": 150,
+  "duration_sec": 5.0,
+  "fps": 30.0,
+  "frames_with_detections": 149,
+  "tracked_objects_count": 11,
+  "disappearance_events_count": 23,
+  "reappearance_events_count": 19,
+  "successful_reidentifications": 19,
+  "identity_switches": 0,
+  "lost_without_recovery": 4,
+  "morphing_events_count": 13,
+  "total_physical_violations": 17,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 67.27,
+    "confidence_std_dev_pct": 20.61,
+    "bbox_iou_smoothness_pct": 85.1,
+    "bbox_spatial_jitter_px": 7.06,
+    "track_lifespan_coverage_pct": 74.91,
+    "track_fragmentations": 23,
+    "model_tracking_accuracy_pct": 75.8,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 23,
+    "verified_true_occlusions": 15,
+    "phantom_disappearances": 5,
+    "detector_dropouts": 3,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 5,
+    "verified_3d_scene_occlusions": 2,
+    "rejected_in_front_false_positives": 4,
+    "occlusion_veracity_ratio_pct": 65.22,
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers_count": 0,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 85,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 143,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "3": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 90,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "4": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 65,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "5": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 134,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "6": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 45,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "8": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 38,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "14": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 59,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "16": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 14,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "17": {
+        "dominant_class": "person",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 79,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "22": {
+        "dominant_class": "box",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 3,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY",
+    "target_prompt_entities": []
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.33,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 70.18,
+    "attribute_stability_pct": 69.26,
+    "physical_world_model_accuracy_pct": 87.89,
+    "occlusion_veracity_ratio_pct": 65.22,
+    "semantic_alignment_index_pct": 100.0,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers": 0,
+    "physical_violation_rate_per_min": 204.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)",
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 30,
+    "successful_memory_recoveries": 23,
+    "memory_recovery_rate_pct": 76.67,
+    "mean_trajectory_prediction_error_px": 146.06,
+    "max_occlusion_gap_survived_frames": 64,
+    "mean_attribute_stability_pct": 69.26,
+    "persistent_entities_count": 11,
+    "morphing_events_count": 13,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.8217,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.1688
+  }
+}

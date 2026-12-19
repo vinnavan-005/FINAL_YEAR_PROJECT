@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  veo3_rabbit_table.mp4
+Total Frames:                192 (8.0 sec @ 24.0 fps)
+Frames with Detections:      191
+Unique Tracked Objects:      2
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  1
+Reappearance Events:         1
+  - Successful Re-IDs:       1
+  - Identity Switches:       0
+Permanent Losses (Vanished): 0
+Attribute Morphing Events:   0
+TOTAL PHYSICAL VIOLATIONS:   0
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.48%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        94.21%
+Bounding Box IoU Smoothness:          98.14%
+Mean Spatial Jitter:                  2.71 px/frame
+Mean Detection Confidence:            87.30% (±11.51%)
+Track Lifespan Coverage Ratio:        97.70%
+Track Fragmentations:                 1
+Model Performance Grade:              EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       0.00%
+Verified True Physical Occlusions:    0
+Phantom Generative Vanishings:        1
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     0
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:1
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        95.52%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              95.52%
+Mean Class Entropy H(C):               0.235
+Transient Label Hallucinations:        13 frames
+Target Prompt Entities:                rabbit, table
+Semantic Stability Grade:              MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   2
+Total Occlusion Episodes:      2
+Successful Memory Recoveries:  1
+MEMORY RECOVERY RATE:          50.00%
+Mean Dead-Reckoning Error:     53.07 px
+Max Occlusion Gap Survived:    7 frames
+OSNet Re-ID Similarity:        0.8846
+Mean 3D Depth Pred Error (Z):  0.0165
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 95.43%
+Physical Violation Rate:               0.00 violations/min
+Kinematic Trajectory Accuracy:        92.77%
+Attribute & Morphological Stability:  84.36%
+Physical Commonsense Verdict:         HIGH PHYSICAL ACCURACY (COMPLIANT)
+==================================================

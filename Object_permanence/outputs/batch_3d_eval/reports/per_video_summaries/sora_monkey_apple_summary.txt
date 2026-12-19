@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_monkey_apple.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      4
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  4
+Reappearance Events:         3
+  - Successful Re-IDs:       3
+  - Identity Switches:       0
+Permanent Losses (Vanished): 1
+Attribute Morphing Events:   1
+TOTAL PHYSICAL VIOLATIONS:   2
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        83.86%
+Bounding Box IoU Smoothness:          96.85%
+Mean Spatial Jitter:                  2.33 px/frame
+Mean Detection Confidence:            66.84% (±19.75%)
+Track Lifespan Coverage Ratio:        88.57%
+Track Fragmentations:                 3
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       100.00%
+Verified True Physical Occlusions:    4
+Phantom Generative Vanishings:        0
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     4
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:0
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        54.96%
+Target Semantic Grounding:             60.00%
+Temporal Class Stability:              87.82%
+Mean Class Entropy H(C):               0.374
+Transient Label Hallucinations:        38 frames
+Target Prompt Entities:                monkey
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   4
+Total Occlusion Episodes:      6
+Successful Memory Recoveries:  3
+MEMORY RECOVERY RATE:          50.00%
+Mean Dead-Reckoning Error:     67.25 px
+Max Occlusion Gap Survived:    43 frames
+OSNet Re-ID Similarity:        0.7619
+Mean 3D Depth Pred Error (Z):  0.0441
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 94.23%
+Physical Violation Rate:               24.00 violations/min
+Kinematic Trajectory Accuracy:        86.27%
+Attribute & Morphological Stability:  84.90%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

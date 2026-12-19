@@ -2,17 +2,17 @@
  OBJECT PERMANENCE & MODEL ACCURACY REPORT
 ==================================================
 
-Video File:                  wanx_elephant_behind_car.mp4
-Total Frames:                81 (5.06 sec @ 16.0 fps)
-Frames with Detections:      80
-Unique Tracked Objects:      2
+Video File:                  TESTBALL3.mp4
+Total Frames:                121 (5.04 sec @ 24.0 fps)
+Frames with Detections:      67
+Unique Tracked Objects:      1
 
 --------------------------------------------------
  EVENT & ANOMALY BREAKDOWN
 --------------------------------------------------
-Total Disappearance Events:  4
-Reappearance Events:         4
-  - Successful Re-IDs:       4
+Total Disappearance Events:  1
+Reappearance Events:         1
+  - Successful Re-IDs:       1
   - Identity Switches:       0
 Permanent Losses (Vanished): 0
 Attribute Morphing Events:   1
@@ -21,56 +21,56 @@ TOTAL PHYSICAL VIOLATIONS:   1
 --------------------------------------------------
  OBJECT PERMANENCE & IDENTITY METRICS
 --------------------------------------------------
-Detection Consistency:       98.77%
+Detection Consistency:       55.37%
 Identity Consistency:        100.00%
 OBJECT PERMANENCE SCORE:     100.00%
 --------------------------------------------------
  MODEL DETECTION & TRACKING ACCURACY METRICS
 --------------------------------------------------
-MODEL TRACKING ACCURACY (MTA):        82.86%
-Bounding Box IoU Smoothness:          99.39%
-Mean Spatial Jitter:                  1.44 px/frame
-Mean Detection Confidence:            71.78% (±26.34%)
-Track Lifespan Coverage Ratio:        76.52%
-Track Fragmentations:                 4
-Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+MODEL TRACKING ACCURACY (MTA):        56.92%
+Bounding Box IoU Smoothness:          83.87%
+Mean Spatial Jitter:                  7.75 px/frame
+Mean Detection Confidence:            30.91% (±1.86%)
+Track Lifespan Coverage Ratio:        55.83%
+Track Fragmentations:                 1
+Model Performance Grade:              MODERATE / NOISY TRACKING ACCURACY
 
 --------------------------------------------------
  OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
 --------------------------------------------------
-OCCLUSION VERACITY RATIO (OVR):       100.00%
-Verified True Physical Occlusions:    4
-Phantom Generative Vanishings:        0
+OCCLUSION VERACITY RATIO (OVR):       0.00%
+Verified True Physical Occlusions:    0
+Phantom Generative Vanishings:        1
 Transient Detector Dropouts:          0
-Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+Veracity Diagnosis Verdict:           LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)
 
 --------------------------------------------------
  SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
 --------------------------------------------------
-SEMANTIC ALIGNMENT INDEX (SAI):        60.00%
-Target Semantic Grounding:             60.00%
+SEMANTIC ALIGNMENT INDEX (SAI):        100.00%
+Target Semantic Grounding:             100.00%
 Temporal Class Stability:              100.00%
 Mean Class Entropy H(C):               0.000
 Transient Label Hallucinations:        0 frames
-Target Prompt Entities:                elephant, car
-Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+Target Prompt Entities:                ball
+Semantic Stability Grade:              EXCELLENT SEMANTIC ALIGNMENT & STABILITY
 
 --------------------------------------------------
  PERSISTENT MEMORY BANK METRICS
 --------------------------------------------------
-Persistent Entities Managed:   2
-Total Occlusion Episodes:      4
-Successful Memory Recoveries:  4
+Persistent Entities Managed:   1
+Total Occlusion Episodes:      1
+Successful Memory Recoveries:  1
 MEMORY RECOVERY RATE:          100.00%
-Mean Dead-Reckoning Error:     4.76 px
-Max Occlusion Gap Survived:    19 frames
+Mean Dead-Reckoning Error:     114.43 px
+Max Occlusion Gap Survived:    53 frames
 
 --------------------------------------------------
  PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
 --------------------------------------------------
-Physical World Model Accuracy (PWMA): 98.78%
-Physical Violation Rate:               11.86 violations/min
-Kinematic Trajectory Accuracy:        99.35%
-Attribute & Morphological Stability:  94.56%
+Physical World Model Accuracy (PWMA): 92.43%
+Physical Violation Rate:               11.90 violations/min
+Kinematic Trajectory Accuracy:        84.42%
+Attribute & Morphological Stability:  77.72%
 Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
 ==================================================

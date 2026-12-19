@@ -1,0 +1,562 @@
+{
+  "video_file": "gemini_balloons.mp4",
+  "total_frames": 240,
+  "duration_sec": 10.0,
+  "fps": 24.0,
+  "frames_with_detections": 239,
+  "tracked_objects_count": 48,
+  "disappearance_events_count": 15,
+  "reappearance_events_count": 3,
+  "successful_reidentifications": 2,
+  "identity_switches": 1,
+  "lost_without_recovery": 12,
+  "morphing_events_count": 1,
+  "total_physical_violations": 14,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 61.71,
+    "confidence_std_dev_pct": 17.72,
+    "bbox_iou_smoothness_pct": 96.72,
+    "bbox_spatial_jitter_px": 1.09,
+    "track_lifespan_coverage_pct": 98.62,
+    "track_fragmentations": 5,
+    "model_tracking_accuracy_pct": 85.03,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 15,
+    "verified_true_occlusions": 13,
+    "phantom_disappearances": 2,
+    "detector_dropouts": 0,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 9,
+    "verified_3d_scene_occlusions": 4,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 86.67,
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 35.0,
+    "semantic_target_grounding_pct": 35.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers_count": 0,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "3": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "4": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "5": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "6": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "7": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "8": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 200,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "9": {
+        "dominant_class": "balloon",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 114,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "11": {
+        "dominant_class": "person",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "12": {
+        "dominant_class": "person",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "13": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "14": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "15": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "16": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "17": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "18": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "19": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "20": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "21": {
+        "dominant_class": "truck",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "22": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "23": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "24": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "25": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "26": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "27": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "28": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "29": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "30": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "31": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 29,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "32": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "33": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "34": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "35": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 37,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "36": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "37": {
+        "dominant_class": "bus",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 41,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "38": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 37,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "39": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 9,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "40": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "41": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "42": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 41,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "43": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "44": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 43,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "45": {
+        "dominant_class": "can",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 5,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "46": {
+        "dominant_class": "person",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 38,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "47": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 13,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "48": {
+        "dominant_class": "car",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 34,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "50": {
+        "dominant_class": "person",
+        "target_grounding_pct": 20.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 20.0,
+        "entropy": -0.0,
+        "total_frames": 22,
+        "flicker_frames": 0,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      }
+    },
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)",
+    "target_prompt_entities": [
+      "ball"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.58,
+    "identity_consistency_pct": 97.92,
+    "object_permanence_score_pct": 66.67,
+    "kinematic_trajectory_accuracy_pct": 96.23,
+    "attribute_stability_pct": 86.26,
+    "physical_world_model_accuracy_pct": 84.31,
+    "occlusion_veracity_ratio_pct": 86.67,
+    "semantic_alignment_index_pct": 35.0,
+    "semantic_target_grounding_pct": 35.0,
+    "semantic_class_stability_pct": 100.0,
+    "mean_class_entropy": 0.0,
+    "transient_label_flickers": 0,
+    "physical_violation_rate_per_min": 84.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)",
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 19,
+    "successful_memory_recoveries": 5,
+    "memory_recovery_rate_pct": 26.32,
+    "mean_trajectory_prediction_error_px": 27.69,
+    "max_occlusion_gap_survived_frames": 61,
+    "mean_attribute_stability_pct": 86.26,
+    "persistent_entities_count": 48,
+    "morphing_events_count": 1,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.9349,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.0527
+  }
+}

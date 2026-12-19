@@ -1,0 +1,5 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+30,3,4,person,16,72.0x194.87 (14031px),89.65x207.72 (18623px),75.34,AR 0.37 (Vertical Oblong),AR 0.43 (Vertical Oblong),86.05,Black,Red,False,64.56,True
+44,1,7,person,1,271.3x350.8 (95172px),135.32x206.63 (27960px),29.38,AR 0.77 (Vertical Oblong),AR 0.65 (Vertical Oblong),84.42,Red,Black,False,45.52,True
+54,3,8,person,10,165.85x248.37 (41191px),157.13x257.58 (40474px),98.26,AR 0.67 (Vertical Oblong),AR 0.61 (Vertical Oblong),91.04,Black,Red,False,75.72,True
+149,1,10,person,65,129.03x249.39 (32179px),343.34x325.07 (111609px),28.83,AR 0.52 (Vertical Oblong),AR 1.06 (Spherical / Regular),49.06,Red,Purple,False,31.16,True

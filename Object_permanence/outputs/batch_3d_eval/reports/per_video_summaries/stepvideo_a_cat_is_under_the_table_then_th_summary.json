@@ -1,0 +1,123 @@
+{
+  "video_file": "stepvideo_a_cat_is_under_the_table_then_th.mp4",
+  "total_frames": 204,
+  "duration_sec": 8.16,
+  "fps": 25.0,
+  "frames_with_detections": 203,
+  "tracked_objects_count": 4,
+  "disappearance_events_count": 2,
+  "reappearance_events_count": 0,
+  "successful_reidentifications": 0,
+  "identity_switches": 0,
+  "lost_without_recovery": 2,
+  "morphing_events_count": 0,
+  "total_physical_violations": 2,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 84.41,
+    "confidence_std_dev_pct": 7.52,
+    "bbox_iou_smoothness_pct": 98.47,
+    "bbox_spatial_jitter_px": 1.8,
+    "track_lifespan_coverage_pct": 100.0,
+    "track_fragmentations": 0,
+    "model_tracking_accuracy_pct": 94.01,
+    "model_performance_grade": "EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 2,
+    "verified_true_occlusions": 1,
+    "phantom_disappearances": 1,
+    "detector_dropouts": 0,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 0,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 1,
+    "occlusion_veracity_ratio_pct": 50.0,
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 55.03,
+    "semantic_target_grounding_pct": 57.5,
+    "semantic_class_stability_pct": 83.53,
+    "mean_class_entropy": 0.595,
+    "transient_label_flickers_count": 7,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "chair",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 203,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "desk",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 203,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "3": {
+        "dominant_class": "dog",
+        "target_grounding_pct": 15.0,
+        "temporal_stability_pct": 55.56,
+        "composite_sai_pct": 8.33,
+        "entropy": 1.436,
+        "total_frames": 9,
+        "flicker_frames": 4,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      },
+      "4": {
+        "dominant_class": "dog",
+        "target_grounding_pct": 15.0,
+        "temporal_stability_pct": 78.57,
+        "composite_sai_pct": 11.79,
+        "entropy": 0.946,
+        "total_frames": 14,
+        "flicker_frames": 3,
+        "status": "LABEL MISCLASSIFICATION / HALLUCINATION"
+      }
+    },
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)",
+    "target_prompt_entities": [
+      "cat",
+      "table"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.51,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 100.0,
+    "attribute_stability_pct": 100.0,
+    "physical_world_model_accuracy_pct": 100.0,
+    "occlusion_veracity_ratio_pct": 50.0,
+    "semantic_alignment_index_pct": 55.03,
+    "semantic_target_grounding_pct": 57.5,
+    "semantic_class_stability_pct": 83.53,
+    "mean_class_entropy": 0.595,
+    "transient_label_flickers": 7,
+    "physical_violation_rate_per_min": 14.71,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)",
+    "semantic_stability_grade": "LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 2,
+    "successful_memory_recoveries": 0,
+    "memory_recovery_rate_pct": 0.0,
+    "mean_trajectory_prediction_error_px": 0.0,
+    "max_occlusion_gap_survived_frames": 0,
+    "mean_attribute_stability_pct": 100.0,
+    "persistent_entities_count": 4,
+    "morphing_events_count": 0,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": null,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": null
+  }
+}

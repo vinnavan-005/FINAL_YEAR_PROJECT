@@ -1,0 +1,10 @@
+event_id,object_class,original_track_id,last_visible_frame,first_reappeared_frame,missing_duration,new_track_id,event_type,reidentified,confidence_score,spatial_distance_norm
+1,ball,2,10,37.0,26,2.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+2,ball,2,39,70.0,30,2.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+3,ball,2,72,86.0,13,2.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+4,ball,2,88,111.0,22,2.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+5,ball,2,120,136.0,15,2.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+6,ball,10,119,134.0,14,10.0,SUCCESSFUL_REIDENTIFICATION,True,1.0,0.0
+7,can,3,51,,110,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,
+8,ball,7,97,,64,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,
+9,can,8,110,,51,,DISAPPEARANCE_WITHOUT_RECOVERY,False,0.0,

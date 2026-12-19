@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+98,2,4,desk,33,181.62x339.85 (61725px),155.51x373.57 (58091px),94.11,AR 0.53 (Vertical Oblong),AR 0.42 (Vertical Oblong),79.25,Red,Red,True,89.34,False

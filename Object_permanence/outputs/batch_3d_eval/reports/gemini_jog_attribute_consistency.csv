@@ -1,0 +1,3 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+132,3,5,car,52,99.36x36.7 (3647px),34.14x27.05 (924px),25.33,AR 2.71 (Horizontal Oblong),AR 1.26 (Horizontal Oblong),46.49,Black,Grey,True,48.73,False
+150,4,6,car,70,30.01x23.66 (710px),28.88x20.69 (597px),84.13,AR 1.27 (Horizontal Oblong),AR 1.40 (Horizontal Oblong),90.71,Black,Grey,True,89.94,False

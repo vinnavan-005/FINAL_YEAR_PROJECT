@@ -1,0 +1,1 @@
+frame,master_track_id,class_name,state,frames_visible,frames_occluded,confidence_decay,centroid_x,centroid_y,velocity_x,velocity_y,velocity_z,color,area,depth_z,pre_occlusion_depth_z,predicted_depth_z,ghost_scene_depth_z

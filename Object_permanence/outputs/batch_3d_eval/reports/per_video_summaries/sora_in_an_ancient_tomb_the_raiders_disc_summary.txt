@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_in_an_ancient_tomb_the_raiders_disc.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      11
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  23
+Reappearance Events:         19
+  - Successful Re-IDs:       19
+  - Identity Switches:       0
+Permanent Losses (Vanished): 4
+Attribute Morphing Events:   13
+TOTAL PHYSICAL VIOLATIONS:   17
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        100.00%
+OBJECT PERMANENCE SCORE:     100.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        75.80%
+Bounding Box IoU Smoothness:          85.10%
+Mean Spatial Jitter:                  7.06 px/frame
+Mean Detection Confidence:            67.27% (±20.61%)
+Track Lifespan Coverage Ratio:        74.91%
+Track Fragmentations:                 23
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       65.22%
+Verified True Physical Occlusions:    15
+Phantom Generative Vanishings:        5
+Transient Detector Dropouts:          3
+Veracity Diagnosis Verdict:           MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     5
+  - Verified 3D Scene Occlusions:     2
+  - In-Front False Positives Rejected:4
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        100.00%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                Universal Open-World
+Semantic Stability Grade:              EXCELLENT SEMANTIC ALIGNMENT & STABILITY
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   11
+Total Occlusion Episodes:      30
+Successful Memory Recoveries:  23
+MEMORY RECOVERY RATE:          76.67%
+Mean Dead-Reckoning Error:     146.06 px
+Max Occlusion Gap Survived:    64 frames
+OSNet Re-ID Similarity:        0.8217
+Mean 3D Depth Pred Error (Z):  0.1688
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 87.89%
+Physical Violation Rate:               204.00 violations/min
+Kinematic Trajectory Accuracy:        70.18%
+Attribute & Morphological Stability:  69.26%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

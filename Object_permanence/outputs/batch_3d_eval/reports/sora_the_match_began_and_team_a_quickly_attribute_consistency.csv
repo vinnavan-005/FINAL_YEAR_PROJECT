@@ -1,0 +1,12 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+6,6,7,person,1,100.04x131.52 (13157px),31.77x63.78 (2026px),15.4,AR 0.76 (Vertical Oblong),AR 0.50 (Vertical Oblong),65.79,Green,Green,True,52.48,False
+49,10,12,person,8,46.24x125.3 (5794px),67.42x134.18 (9047px),64.04,AR 0.37 (Vertical Oblong),AR 0.50 (Vertical Oblong),74.0,Blue,Cyan,False,55.22,True
+55,3,13,person,3,100.71x181.1 (18239px),32.53x85.25 (2773px),15.2,AR 0.56 (Vertical Oblong),AR 0.38 (Vertical Oblong),67.86,Cyan,Cyan,True,53.22,False
+60,9,14,ball,22,29.94x30.58 (916px),31.55x30.68 (968px),94.59,AR 0.98 (Spherical / Regular),AR 1.03 (Spherical / Regular),95.15,Yellow,Yellow,True,95.9,False
+88,9,18,ball,25,31.42x30.72 (965px),24.68x23.41 (578px),59.87,AR 1.02 (Spherical / Regular),AR 1.05 (Spherical / Regular),97.14,Green,Yellow,False,62.8,True
+106,2,19,person,1,21.64x113.52 (2457px),53.3x70.35 (3750px),65.52,AR 0.19 (Vertical Oblong),AR 0.76 (Vertical Oblong),25.0,Green,Pink,False,36.21,True
+110,1,20,person,28,38.25x220.25 (8424px),65.91x100.62 (6632px),78.73,AR 0.17 (Vertical Oblong),AR 0.66 (Vertical Oblong),25.76,Green,Green,True,61.8,True
+114,6,21,person,28,28.15x83.09 (2339px),45.09x112.45 (5070px),46.12,AR 0.34 (Vertical Oblong),AR 0.40 (Vertical Oblong),85.0,Green,Pink,False,52.45,True
+114,10,22,person,8,1.74x241.06 (419px),17.18x32.23 (554px),75.65,AR 0.01 (Vertical Oblong),AR 0.53 (Vertical Oblong),1.89,Neutral,Blue,False,31.02,True
+142,2,25,person,6,54.69x51.54 (2819px),59.0x79.72 (4704px),59.93,AR 1.06 (Spherical / Regular),AR 0.74 (Vertical Oblong),69.81,Green,Green,True,71.9,False
+144,6,26,person,17,40.4x70.13 (2833px),55.58x88.04 (4893px),57.9,AR 0.58 (Vertical Oblong),AR 0.63 (Vertical Oblong),92.06,Cyan,Red,False,59.98,True

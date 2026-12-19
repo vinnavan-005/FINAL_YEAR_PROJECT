@@ -1,0 +1,80 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  kling_dog_behind_chair.mp4
+Total Frames:                241 (10.04 sec @ 24.0 fps)
+Frames with Detections:      240
+Unique Tracked Objects:      9
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  5
+Reappearance Events:         2
+  - Successful Re-IDs:       1
+  - Identity Switches:       1
+Permanent Losses (Vanished): 3
+Attribute Morphing Events:   1
+TOTAL PHYSICAL VIOLATIONS:   5
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.59%
+Identity Consistency:        88.89%
+OBJECT PERMANENCE SCORE:     50.00%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        88.24%
+Bounding Box IoU Smoothness:          97.36%
+Mean Spatial Jitter:                  3.70 px/frame
+Mean Detection Confidence:            70.66% (±18.73%)
+Track Lifespan Coverage Ratio:        98.10%
+Track Fragmentations:                 1
+Model Performance Grade:              EXCELLENT TRACKING ACCURACY (STABLE & PRECISE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       80.00%
+Verified True Physical Occlusions:    4
+Phantom Generative Vanishings:        1
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           MODERATE OCCLUSION VERACITY (MIXED WITH DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     4
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:1
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        97.14%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              97.14%
+Mean Class Entropy H(C):               0.158
+Transient Label Hallucinations:        17 frames
+Target Prompt Entities:                dog, chair
+Semantic Stability Grade:              MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   9
+Total Occlusion Episodes:      5
+Successful Memory Recoveries:  1
+MEMORY RECOVERY RATE:          20.00%
+Mean Dead-Reckoning Error:     94.39 px
+Max Occlusion Gap Survived:    41 frames
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 68.27%
+Physical Violation Rate:               29.88 violations/min
+Kinematic Trajectory Accuracy:        87.15%
+Attribute & Morphological Stability:  55.57%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

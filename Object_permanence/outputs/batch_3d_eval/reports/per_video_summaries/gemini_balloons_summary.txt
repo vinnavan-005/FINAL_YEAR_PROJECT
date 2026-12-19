@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  gemini_balloons.mp4
+Total Frames:                240 (10.0 sec @ 24.0 fps)
+Frames with Detections:      239
+Unique Tracked Objects:      48
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  15
+Reappearance Events:         3
+  - Successful Re-IDs:       2
+  - Identity Switches:       1
+Permanent Losses (Vanished): 12
+Attribute Morphing Events:   1
+TOTAL PHYSICAL VIOLATIONS:   14
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.58%
+Identity Consistency:        97.92%
+OBJECT PERMANENCE SCORE:     66.67%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        85.03%
+Bounding Box IoU Smoothness:          96.72%
+Mean Spatial Jitter:                  1.09 px/frame
+Mean Detection Confidence:            61.71% (±17.72%)
+Track Lifespan Coverage Ratio:        98.62%
+Track Fragmentations:                 5
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       86.67%
+Verified True Physical Occlusions:    13
+Phantom Generative Vanishings:        2
+Transient Detector Dropouts:          0
+Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     9
+  - Verified 3D Scene Occlusions:     4
+  - In-Front False Positives Rejected:0
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        35.00%
+Target Semantic Grounding:             35.00%
+Temporal Class Stability:              100.00%
+Mean Class Entropy H(C):               0.000
+Transient Label Hallucinations:        0 frames
+Target Prompt Entities:                ball
+Semantic Stability Grade:              LOW SEMANTIC ALIGNMENT (LABEL MISCLASSIFICATION / HALLUCINATION)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   48
+Total Occlusion Episodes:      19
+Successful Memory Recoveries:  5
+MEMORY RECOVERY RATE:          26.32%
+Mean Dead-Reckoning Error:     27.69 px
+Max Occlusion Gap Survived:    61 frames
+OSNet Re-ID Similarity:        0.9349
+Mean 3D Depth Pred Error (Z):  0.0527
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 84.31%
+Physical Violation Rate:               84.00 violations/min
+Kinematic Trajectory Accuracy:        96.23%
+Attribute & Morphological Stability:  86.26%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

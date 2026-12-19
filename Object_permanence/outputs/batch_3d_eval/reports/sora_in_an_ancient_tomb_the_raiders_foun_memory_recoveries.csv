@@ -1,0 +1,10 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+31,6,9,person,13,73.24,0.0667,0.1158,0.8539,MEMORY_RECOVERY_SUCCESS,Black,Black,True,87.91,81.82
+34,5,10,person,20,101.43,0.055,0.1434,0.8303,MEMORY_RECOVERY_SUCCESS,Orange,Orange,True,83.27,84.13
+42,8,11,handbag,5,36.6,0.0778,0.0696,0.9293,MEMORY_RECOVERY_SUCCESS,Black,Black,True,90.81,86.81
+69,12,13,backpack,5,9.54,0.0283,0.0699,0.8893,MEMORY_RECOVERY_SUCCESS,Black,Black,True,86.82,94.68
+92,12,15,backpack,6,24.92,0.0503,0.0895,0.8729,MEMORY_RECOVERY_SUCCESS,Black,Black,True,84.69,92.59
+132,1,18,person,31,69.39,0.6707,0.3447,0.7277,MEMORY_RECOVERY_SUCCESS,Black,Black,True,57.1,60.66
+134,8,19,handbag,85,150.77,0.5653,0.4198,0.5362,MEMORY_RECOVERY_SUCCESS,Black,Green,False,39.41,62.71
+138,17,20,balloon,10,6.89,0.4686,0.1725,0.7999,MEMORY_RECOVERY_SUCCESS,Green,Green,True,95.2,97.22
+144,16,21,handbag,15,59.72,0.1078,0.092,0.8671,MEMORY_RECOVERY_SUCCESS,Black,Black,True,99.45,63.93

@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  sora_the_three_little_pigs_decide_to_bui.mp4
+Total Frames:                150 (5.0 sec @ 30.0 fps)
+Frames with Detections:      149
+Unique Tracked Objects:      4
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  3
+Reappearance Events:         3
+  - Successful Re-IDs:       1
+  - Identity Switches:       2
+Permanent Losses (Vanished): 0
+Attribute Morphing Events:   0
+TOTAL PHYSICAL VIOLATIONS:   2
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.33%
+Identity Consistency:        50.00%
+OBJECT PERMANENCE SCORE:     33.33%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        83.46%
+Bounding Box IoU Smoothness:          95.96%
+Mean Spatial Jitter:                  2.22 px/frame
+Mean Detection Confidence:            57.55% (±9.68%)
+Track Lifespan Coverage Ratio:        99.10%
+Track Fragmentations:                 1
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       0.00%
+Verified True Physical Occlusions:    0
+Phantom Generative Vanishings:        2
+Transient Detector Dropouts:          1
+Veracity Diagnosis Verdict:           LOW OCCLUSION VERACITY (DOMINATED BY VANISHING GLITCHES / DROPOUTS)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     0
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:0
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        75.58%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              75.58%
+Mean Class Entropy H(C):               0.774
+Transient Label Hallucinations:        63 frames
+Target Prompt Entities:                Universal Open-World
+Semantic Stability Grade:              MODERATE SEMANTIC ALIGNMENT (OCCASIONAL FLICKERS)
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   4
+Total Occlusion Episodes:      3
+Successful Memory Recoveries:  1
+MEMORY RECOVERY RATE:          33.33%
+Mean Dead-Reckoning Error:     11.02 px
+Max Occlusion Gap Survived:    3 frames
+OSNet Re-ID Similarity:        0.9585
+Mean 3D Depth Pred Error (Z):  0.0144
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 62.65%
+Physical Violation Rate:               24.00 violations/min
+Kinematic Trajectory Accuracy:        97.75%
+Attribute & Morphological Stability:  94.67%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

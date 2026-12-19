@@ -1,0 +1,3 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+68,1,4,person,57,61.25x127.69 (7821px),31.69x53.84 (1706px),21.81,AR 0.48 (Vertical Oblong),AR 0.59 (Vertical Oblong),81.36,Blue,Blue,True,61.27,True
+76,1,5,person,5,31.69x53.84 (1706px),32.86x55.75 (1832px),93.14,AR 0.59 (Vertical Oblong),AR 0.59 (Vertical Oblong),100.0,Blue,Blue,True,97.26,False

@@ -1,0 +1,12 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+16,1,3,motorcycle,3,5.23,0.0082,0.0119,0.98,MEMORY_RECOVERY_SUCCESS,Yellow,Green,False,98.84,99.17
+102,5,6,car,19,191.31,0.0141,0.2468,0.7441,MEMORY_RECOVERY_SUCCESS,Yellow,Grey,False,37.22,46.46
+105,4,7,car,17,421.69,0.8858,0.3172,0.7447,MEMORY_RECOVERY_SUCCESS,Black,Grey,False,88.36,50.65
+111,5,10,car,4,271.25,0.0048,0.3,0.8233,MEMORY_RECOVERY_SUCCESS,Brown,Grey,False,32.56,93.22
+122,4,12,car,14,314.72,0.0422,0.2968,0.8859,MEMORY_RECOVERY_SUCCESS,Brown,Grey,False,35.9,76.82
+124,9,13,car,14,541.98,0.0612,0.3841,0.8181,MEMORY_RECOVERY_SUCCESS,Grey,Yellow,False,30.1,43.43
+144,14,15,car,9,61.73,0.0106,0.1369,0.895,MEMORY_RECOVERY_SUCCESS,Yellow,Grey,False,50.65,82.76
+147,5,16,car,8,508.3,0.7769,0.3669,0.7712,MEMORY_RECOVERY_SUCCESS,Grey,Grey,True,66.54,79.35
+171,18,19,car,14,404.07,0.0614,0.3918,0.5849,MEMORY_RECOVERY_SUCCESS,Black,Grey,True,56.41,82.48
+199,14,21,car,13,22.49,0.0966,0.0999,0.919,MEMORY_RECOVERY_SUCCESS,Grey,Grey,True,77.95,58.46
+207,14,22,car,5,111.99,0.032,0.3604,0.5458,MEMORY_RECOVERY_SUCCESS,Yellow,Grey,False,15.92,48.31

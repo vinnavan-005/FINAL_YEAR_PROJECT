@@ -1,0 +1,112 @@
+{
+  "video_file": "sora_a_bird_is_behind_a_apple_then_the_b.mp4",
+  "total_frames": 150,
+  "duration_sec": 5.0,
+  "fps": 30.0,
+  "frames_with_detections": 149,
+  "tracked_objects_count": 3,
+  "disappearance_events_count": 4,
+  "reappearance_events_count": 3,
+  "successful_reidentifications": 3,
+  "identity_switches": 0,
+  "lost_without_recovery": 1,
+  "morphing_events_count": 1,
+  "total_physical_violations": 2,
+  "model_tracking_accuracy_metrics": {
+    "mean_detection_confidence_pct": 60.82,
+    "confidence_std_dev_pct": 19.19,
+    "bbox_iou_smoothness_pct": 93.37,
+    "bbox_spatial_jitter_px": 8.13,
+    "track_lifespan_coverage_pct": 92.66,
+    "track_fragmentations": 3,
+    "model_tracking_accuracy_pct": 81.77,
+    "model_performance_grade": "GOOD TRACKING ACCURACY (ACCEPTABLE)"
+  },
+  "occlusion_veracity_metrics": {
+    "total_disappearance_events": 4,
+    "verified_true_occlusions": 4,
+    "phantom_disappearances": 0,
+    "detector_dropouts": 0,
+    "depth_3d_enabled": true,
+    "verified_3d_track_occlusions": 4,
+    "verified_3d_scene_occlusions": 0,
+    "rejected_in_front_false_positives": 0,
+    "occlusion_veracity_ratio_pct": 100.0,
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)"
+  },
+  "semantic_alignment_metrics": {
+    "semantic_alignment_index_pct": 99.53,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 99.53,
+    "mean_class_entropy": 0.036,
+    "transient_label_flickers_count": 1,
+    "dominant_classes_identified": {
+      "1": {
+        "dominant_class": "bird",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 55,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "2": {
+        "dominant_class": "desk",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 100.0,
+        "composite_sai_pct": 100.0,
+        "entropy": -0.0,
+        "total_frames": 133,
+        "flicker_frames": 0,
+        "status": "CORRECTLY ALIGNED"
+      },
+      "4": {
+        "dominant_class": "bird",
+        "target_grounding_pct": 100.0,
+        "temporal_stability_pct": 98.59,
+        "composite_sai_pct": 98.59,
+        "entropy": 0.107,
+        "total_frames": 71,
+        "flicker_frames": 1,
+        "status": "CORRECTLY ALIGNED"
+      }
+    },
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY",
+    "target_prompt_entities": [
+      "bird"
+    ]
+  },
+  "metrics": {
+    "detection_consistency_pct": 99.33,
+    "identity_consistency_pct": 100.0,
+    "object_permanence_score_pct": 100.0,
+    "kinematic_trajectory_accuracy_pct": 76.44,
+    "attribute_stability_pct": 79.68,
+    "physical_world_model_accuracy_pct": 91.22,
+    "occlusion_veracity_ratio_pct": 100.0,
+    "semantic_alignment_index_pct": 99.53,
+    "semantic_target_grounding_pct": 100.0,
+    "semantic_class_stability_pct": 99.53,
+    "mean_class_entropy": 0.036,
+    "transient_label_flickers": 1,
+    "physical_violation_rate_per_min": 24.0,
+    "physical_commonsense_verdict": "LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)",
+    "occlusion_veracity_verdict": "HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)",
+    "semantic_stability_grade": "EXCELLENT SEMANTIC ALIGNMENT & STABILITY"
+  },
+  "memory_bank_metrics": {
+    "total_occlusion_episodes": 5,
+    "successful_memory_recoveries": 3,
+    "memory_recovery_rate_pct": 60.0,
+    "mean_trajectory_prediction_error_px": 115.42,
+    "max_occlusion_gap_survived_frames": 8,
+    "mean_attribute_stability_pct": 79.68,
+    "persistent_entities_count": 3,
+    "morphing_events_count": 1,
+    "osnet_reid_enabled": true,
+    "mean_reid_similarity": 0.7282,
+    "kinematic_3d_enabled": true,
+    "mean_depth_prediction_error_z": 0.1283
+  }
+}

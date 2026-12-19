@@ -1,0 +1,82 @@
+==================================================
+ OBJECT PERMANENCE & MODEL ACCURACY REPORT
+==================================================
+
+Video File:                  gemini_traffic2.mp4
+Total Frames:                240 (10.0 sec @ 24.0 fps)
+Frames with Detections:      239
+Unique Tracked Objects:      55
+
+--------------------------------------------------
+ EVENT & ANOMALY BREAKDOWN
+--------------------------------------------------
+Total Disappearance Events:  50
+Reappearance Events:         35
+  - Successful Re-IDs:       33
+  - Identity Switches:       2
+Permanent Losses (Vanished): 15
+Attribute Morphing Events:   19
+TOTAL PHYSICAL VIOLATIONS:   36
+
+--------------------------------------------------
+ OBJECT PERMANENCE & IDENTITY METRICS
+--------------------------------------------------
+Detection Consistency:       99.58%
+Identity Consistency:        96.36%
+OBJECT PERMANENCE SCORE:     94.29%
+--------------------------------------------------
+ MODEL DETECTION & TRACKING ACCURACY METRICS
+--------------------------------------------------
+MODEL TRACKING ACCURACY (MTA):        78.78%
+Bounding Box IoU Smoothness:          95.63%
+Mean Spatial Jitter:                  2.59 px/frame
+Mean Detection Confidence:            50.72% (±15.44%)
+Track Lifespan Coverage Ratio:        91.86%
+Track Fragmentations:                 38
+Model Performance Grade:              GOOD TRACKING ACCURACY (ACCEPTABLE)
+
+--------------------------------------------------
+ OCCLUSION VERACITY & DROPOUT DIAGNOSTICS (OVR)
+--------------------------------------------------
+OCCLUSION VERACITY RATIO (OVR):       90.00%
+Verified True Physical Occlusions:    45
+Phantom Generative Vanishings:        4
+Transient Detector Dropouts:          1
+Veracity Diagnosis Verdict:           HIGH OCCLUSION VERACITY (PHYSICALLY GROUNDED)
+3D Depth Verification:                ACTIVE (Depth-Anything-V2)
+  - Verified 3D Track Occlusions:     38
+  - Verified 3D Scene Occlusions:     0
+  - In-Front False Positives Rejected:3
+
+--------------------------------------------------
+ SEMANTIC TARGET GROUNDING & FLICKER METRICS (SAI)
+--------------------------------------------------
+SEMANTIC ALIGNMENT INDEX (SAI):        98.52%
+Target Semantic Grounding:             100.00%
+Temporal Class Stability:              98.52%
+Mean Class Entropy H(C):               0.051
+Transient Label Hallucinations:        84 frames
+Target Prompt Entities:                Universal Open-World
+Semantic Stability Grade:              EXCELLENT SEMANTIC ALIGNMENT & STABILITY
+
+--------------------------------------------------
+ PERSISTENT MEMORY BANK METRICS
+--------------------------------------------------
+Persistent Entities Managed:   55
+Total Occlusion Episodes:      59
+Successful Memory Recoveries:  38
+MEMORY RECOVERY RATE:          64.41%
+Mean Dead-Reckoning Error:     207.33 px
+Max Occlusion Gap Survived:    90 frames
+OSNet Re-ID Similarity:        0.7476
+Mean 3D Depth Pred Error (Z):  0.2301
+
+--------------------------------------------------
+ PHYSICAL WORLD MODEL ACCURACY & VIOLATION METRICS
+--------------------------------------------------
+Physical World Model Accuracy (PWMA): 84.12%
+Physical Violation Rate:               216.00 violations/min
+Kinematic Trajectory Accuracy:        71.77%
+Attribute & Morphological Stability:  63.39%
+Physical Commonsense Verdict:         LOW PHYSICAL ACCURACY (FREQUENT HALLUCINATIONS)
+==================================================

@@ -1,0 +1,5 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+30,3,4,person,16,58.94,0.3766,0.2154,0.8159,MEMORY_RECOVERY_SUCCESS,Black,Red,False,75.34,86.05
+44,1,7,person,1,330.32,0.3319,0.4128,0.7126,MEMORY_RECOVERY_SUCCESS,Red,Black,False,29.38,84.42
+54,3,8,person,10,53.64,0.0028,0.0627,0.891,MEMORY_RECOVERY_SUCCESS,Black,Red,False,98.26,91.04
+149,1,10,person,65,167.15,0.1618,0.4076,0.5876,MEMORY_RECOVERY_SUCCESS,Red,Purple,False,28.83,49.06

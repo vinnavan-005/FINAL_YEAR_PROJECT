@@ -63,5 +63,19 @@ cache_hf_downloads/
 extracted_assets/
 Sample_report.pdf
 
-# Generated annotated output videos (prevent git bloat; keep lightweight demo videos)
+# Generated annotated output videos (prevent git bloat; keep lightweight tracked demo videos)
 Object_permanence/outputs/annotated_videos/*.mp4
+Object_permanence/outputs/**/annotated_videos/*.mp4
+
+# Unrelated local project folder & Ultralytics telemetry/cache
+crowcivic_chatbot_backend/
+Object_permanence/Ultralytics/
+
+# Temporary helper & inspection files
+test_cleared.docx
+test_tbl.docx
+shot.png
+reference_analysis.txt
+reference_dump.txt
+pdf_methodology_extracted.txt
+methodology_summary.txt

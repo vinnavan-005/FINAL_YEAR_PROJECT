@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+53,4,6,desk,41,94.39,0.0259,0.2132,0.7145,MEMORY_RECOVERY_SUCCESS,Blue,Orange,False,66.52,72.41

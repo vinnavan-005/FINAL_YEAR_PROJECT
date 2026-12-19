@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+99,4,5,balloon,16,46.76x61.22 (2863px),37.37x16.84 (629px),21.98,AR 0.76 (Vertical Oblong),AR 2.22 (Horizontal Oblong),34.23,Purple,Blue,False,22.48,True
+124,4,6,balloon,22,37.65x18.0 (678px),38.37x39.71 (1524px),44.47,AR 2.09 (Horizontal Oblong),AR 0.97 (Spherical / Regular),46.41,Blue,Blue,True,56.35,False
+138,4,7,toy,5,38.48x38.95 (1499px),38.18x37.07 (1415px),94.42,AR 0.99 (Spherical / Regular),AR 1.03 (Spherical / Regular),96.12,Blue,Blue,True,96.22,False

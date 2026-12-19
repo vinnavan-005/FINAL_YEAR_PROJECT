@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+34,1,3,bird,7,330.27,0.3318,0.3646,0.6655,MEMORY_RECOVERY_SUCCESS,Orange,Green,False,68.37,46.85
+80,2,5,desk,8,5.97,0.0155,0.0772,0.8036,MEMORY_RECOVERY_SUCCESS,Orange,Orange,True,98.19,98.15
+104,2,6,desk,8,10.01,0.0375,0.122,0.7155,MEMORY_RECOVERY_SUCCESS,Orange,Orange,True,93.29,92.71

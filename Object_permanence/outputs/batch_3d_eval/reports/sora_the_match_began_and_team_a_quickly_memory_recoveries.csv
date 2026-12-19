@@ -1,0 +1,12 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+6,6,7,person,1,271.91,0.0949,0.4128,0.5807,MEMORY_RECOVERY_SUCCESS,Green,Green,True,15.4,65.79
+49,10,12,person,8,98.61,0.4293,0.3114,0.7267,MEMORY_RECOVERY_SUCCESS,Blue,Cyan,False,64.04,74.0
+55,3,13,person,3,104.72,0.289,0.3472,0.6886,MEMORY_RECOVERY_SUCCESS,Cyan,Cyan,True,15.2,67.86
+60,9,14,ball,22,13.89,0.0375,0.0622,0.8859,MEMORY_RECOVERY_SUCCESS,Yellow,Yellow,True,94.59,95.15
+88,9,18,ball,25,106.49,0.1821,0.2522,0.6911,MEMORY_RECOVERY_SUCCESS,Green,Yellow,False,59.87,97.14
+106,2,19,person,1,84.67,0.1407,0.2412,0.7339,MEMORY_RECOVERY_SUCCESS,Green,Pink,False,65.52,25.0
+110,1,20,person,28,202.61,0.4321,0.2748,0.7848,MEMORY_RECOVERY_SUCCESS,Green,Green,True,78.73,25.76
+114,6,21,person,28,171.4,0.2951,0.3919,0.7116,MEMORY_RECOVERY_SUCCESS,Green,Pink,False,46.12,85.0
+114,10,22,person,8,72.52,0.0175,0.1796,0.7299,MEMORY_RECOVERY_SUCCESS,Neutral,Blue,False,75.65,1.89
+142,2,25,person,6,37.84,0.0469,0.1857,0.855,MEMORY_RECOVERY_SUCCESS,Green,Green,True,59.93,69.81
+144,6,26,person,17,90.62,0.0118,0.2156,0.8374,MEMORY_RECOVERY_SUCCESS,Cyan,Red,False,57.9,92.06

@@ -1,0 +1,2 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+87,2,3,rabbit,7,435.74x456.66 (198984px),473.21x366.92 (173628px),87.26,AR 0.95 (Spherical / Regular),AR 1.29 (Horizontal Oblong),73.64,Orange,Orange,True,84.36,False

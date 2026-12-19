@@ -1,0 +1,10 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+31,6,9,person,13,52.21x196.66 (10267px),62.1x188.06 (11679px),87.91,AR 0.27 (Vertical Oblong),AR 0.33 (Vertical Oblong),81.82,Black,Black,True,87.89,False
+34,5,10,person,20,45.83x87.25 (3999px),55.02x87.28 (4802px),83.27,AR 0.53 (Vertical Oblong),AR 0.63 (Vertical Oblong),84.13,Orange,Orange,True,86.96,False
+42,8,11,handbag,5,73.71x81.35 (5996px),65.4x83.26 (5446px),90.81,AR 0.91 (Spherical / Regular),AR 0.79 (Vertical Oblong),86.81,Black,Black,True,91.05,False
+69,12,13,backpack,5,65.91x74.08 (4883px),63.23x67.05 (4239px),86.82,AR 0.89 (Spherical / Regular),AR 0.94 (Spherical / Regular),94.68,Black,Black,True,92.6,False
+92,12,15,backpack,6,55.43x68.5 (3797px),49.1x65.49 (3216px),84.69,AR 0.81 (Spherical / Regular),AR 0.75 (Vertical Oblong),92.59,Black,Black,True,90.91,False
+132,1,18,person,31,68.32x182.39 (12460px),115.19x189.45 (21823px),57.1,AR 0.37 (Vertical Oblong),AR 0.61 (Vertical Oblong),60.66,Black,Black,True,67.1,False
+134,8,19,handbag,85,57.47x77.74 (4467px),45.53x38.66 (1760px),39.41,AR 0.74 (Vertical Oblong),AR 1.18 (Spherical / Regular),62.71,Black,Green,False,40.85,True
+138,17,20,balloon,10,110.5x102.52 (11328px),111.84x106.4 (11899px),95.2,AR 1.08 (Spherical / Regular),AR 1.05 (Spherical / Regular),97.22,Green,Green,True,96.97,False
+144,16,21,handbag,15,69.65x57.28 (3990px),55.81x71.88 (4011px),99.45,AR 1.22 (Spherical / Regular),AR 0.78 (Vertical Oblong),63.93,Black,Black,True,85.35,False

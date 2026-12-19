@@ -1,0 +1,4 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,prediction_error_px,depth_prediction_error_z,matching_cost,reid_similarity,event,color_pre,color_post,color_preserved,size_consistency_pct,shape_consistency_pct
+119,2,3,dog,20,213.41,0.5505,0.4469,0.6262,MEMORY_RECOVERY_SUCCESS,Red,Red,True,37.87,85.38
+131,2,5,dog,7,249.41,0.0426,0.2461,0.8034,MEMORY_RECOVERY_SUCCESS,Red,Red,True,35.3,63.69
+133,4,6,chair,3,1.57,0.0094,0.0091,0.9848,MEMORY_RECOVERY_SUCCESS,Red,Orange,False,99.06,100.0

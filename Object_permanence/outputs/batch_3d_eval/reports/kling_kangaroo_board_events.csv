@@ -1,0 +1,2 @@
+event_id,object_class,original_track_id,last_visible_frame,first_reappeared_frame,missing_duration,new_track_id,event_type,reidentified,confidence_score,spatial_distance_norm
+1,kangaroo,1,192,206,13,2,IDENTITY_SWITCH,False,0.917,0.0834

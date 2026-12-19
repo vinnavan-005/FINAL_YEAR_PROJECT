@@ -1,0 +1,3 @@
+frame,master_track_id,raw_tracker_id,class_name,occlusion_gap_frames,pre_size,post_size,size_consistency_pct,pre_shape,post_shape,shape_consistency_pct,pre_color,post_color,color_preserved,overall_attribute_score_pct,morphing_detected
+108,2,3,tree,48,850.44x479.12 (407458px),851.07x479.91 (408434px),99.76,AR 1.78 (Horizontal Oblong),AR 1.77 (Horizontal Oblong),99.44,Yellow,Yellow,True,99.68,False
+128,2,4,tree,9,848.05x480.21 (407236px),851.61x479.58 (408414px),99.71,AR 1.77 (Horizontal Oblong),AR 1.78 (Horizontal Oblong),99.44,Yellow,Yellow,True,99.66,False
